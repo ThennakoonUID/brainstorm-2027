@@ -1,155 +1,228 @@
 
-/* ========================================
+/* =========================================
    BRAINSTORM 2027
-   WEBSITE CONFIGURATION
-======================================== */
+   PROMETHEUS BLUE EDITION
+========================================= */
+
+
+/* =========================================
+   EVENT CONFIGURATION
+
+   Update this section when official event
+   details become available.
+========================================= */
 
 const CONFIG = {
 
-    // Add official Google Form URL when available.
+    showIntro: true,
 
     registrationURL: "",
 
-    // Enter official registration opening date.
-    // Example: "2027-03-15T09:00:00+05:30"
-
     registrationDate: "",
 
-    // Enable once official documents are uploaded.
+    // Example:
+    // registrationDate:
+    // "2027-03-15T09:00:00+05:30",
 
     guidelinesURL: "",
-    proposalURL: "",
 
-    // Official social media profile URLs.
+    proposalURL: "",
 
     socialLinks: {
 
         facebook: "",
+
         instagram: "",
+
         linkedin: "",
+
         youtube: ""
 
     },
 
-    // Update dates when officially confirmed.
+
+    /* EVENT TIMELINE */
 
     timeline: [
 
         {
             phase: "PHASE 01",
+
             title: "Registration Opens",
+
             description:
                 "Assemble your team and prepare to begin your mission.",
-            date: "To be announced"
+
+            date: "To be announced",
+
+            icon: "fa-user-plus"
         },
 
         {
             phase: "PHASE 02",
+
             title: "Proposal Submission",
+
             description:
-                "Transform your innovative idea into a structured biomedical engineering proposal.",
-            date: "To be announced"
+                "Transform your idea into an innovative biomedical engineering proposal.",
+
+            date: "To be announced",
+
+            icon: "fa-file-lines"
         },
 
         {
             phase: "PHASE 03",
+
             title: "Proposal Deadline",
+
             description:
-                "Submit your final proposal for the evaluation process.",
-            date: "To be announced"
+                "Submit your completed proposal for the evaluation process.",
+
+            date: "To be announced",
+
+            icon: "fa-clock"
         },
 
         {
             phase: "PHASE 04",
+
             title: "Video Submission",
+
             description:
-                "Present the vision, purpose and potential impact of your solution.",
-            date: "To be announced"
+                "Present the vision, purpose and impact of your proposed innovation.",
+
+            date: "To be announced",
+
+            icon: "fa-video"
         },
 
         {
             phase: "PHASE 05",
+
             title: "Semi Finals",
+
             description:
-                "Present your innovation to the evaluation panel.",
-            date: "To be announced"
+                "Present your innovation to the evaluation panel and advance to the final stage.",
+
+            date: "To be announced",
+
+            icon: "fa-microphone"
         },
 
         {
             phase: "PHASE 06",
+
             title: "Grand Finale",
+
             description:
-                "Showcase the future of healthcare and celebrate outstanding innovations.",
-            date: "To be announced"
+                "Celebrate exceptional innovations and showcase the next evolution of healthcare.",
+
+            date: "To be announced",
+
+            icon: "fa-trophy"
         }
 
     ],
 
-    // Replace placeholder details with actual committee members.
+
+    /* ORGANIZING COMMITTEE */
 
     committee: [
 
         {
             name: "To be announced",
+
             role: "IEEE EMBS Chairperson",
+
             image: "",
+
             email: "",
+
             linkedin: ""
         },
 
         {
             name: "To be announced",
+
             role: "Event Co-Chair",
+
             image: "",
+
             email: "",
+
             linkedin: ""
         },
 
         {
             name: "To be announced",
+
             role: "Event Co-Chair",
+
             image: "",
+
             email: "",
+
             linkedin: ""
         },
 
         {
             name: "To be announced",
+
             role: "Delegate Handling Lead",
+
             image: "",
+
             email: "",
+
             linkedin: ""
         },
 
         {
             name: "To be announced",
+
             role: "Design Lead",
+
             image: "",
+
             email: "",
+
             linkedin: ""
         },
 
         {
             name: "To be announced",
+
             role: "Editorial Lead",
+
             image: "",
+
             email: "",
+
             linkedin: ""
         },
 
         {
             name: "To be announced",
+
             role: "Marketing Lead",
+
             image: "",
+
             email: "",
+
             linkedin: ""
         },
 
         {
             name: "To be announced",
+
             role: "Finance Lead",
+
             image: "",
+
             email: "",
+
             linkedin: ""
         }
 
@@ -158,66 +231,169 @@ const CONFIG = {
 };
 
 
-/* ========================================
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+
+/* =========================================
    INITIALIZATION
-======================================== */
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    initializeLoader();
+
     renderTimeline();
+
     renderCommittee();
+
     renderSocialLinks();
 
     configureLinks();
+
     initializeNavigation();
+
     initializeScrollEffects();
+
     initializeReveal();
+
     initializeCountdown();
+
     initializeFAQ();
+
+    initializeStars();
+
     initializeDNA();
+
+    initializeNetwork();
 
 });
 
 
-/* ========================================
+/* =========================================
+   CINEMATIC INTRO
+========================================= */
+
+function initializeLoader() {
+
+    const loader = document.getElementById("loader");
+
+    if (!loader) return;
+
+    if (
+        !CONFIG.showIntro ||
+        reducedMotion.matches
+    ) {
+
+        loader.remove();
+
+        return;
+
+    }
+
+    let alreadyVisited = false;
+
+    try {
+
+        alreadyVisited =
+            sessionStorage.getItem("brainstorm-intro")
+            === "seen";
+
+    } catch (error) {
+
+        // Continue normally if storage is unavailable.
+
+    }
+
+    if (alreadyVisited) {
+
+        loader.remove();
+
+        return;
+
+    }
+
+    loader.classList.add("active");
+
+    try {
+
+        sessionStorage.setItem(
+            "brainstorm-intro",
+            "seen"
+        );
+
+    } catch (error) {
+
+        // Storage is optional.
+
+    }
+
+    setTimeout(() => {
+
+        loader.classList.add("hidden");
+
+        setTimeout(() => {
+
+            loader.remove();
+
+        }, 650);
+
+    }, 1100);
+
+}
+
+
+/* =========================================
    MOBILE NAVIGATION
-======================================== */
+========================================= */
 
 function initializeNavigation() {
 
-    const menuToggle = document.getElementById("menu-toggle");
-    const navLinks = document.getElementById("nav-links");
+    const toggle = document.getElementById(
+        "menu-toggle"
+    );
+
+    const links = document.getElementById(
+        "nav-links"
+    );
 
     function closeMenu() {
 
-        navLinks.classList.remove("open");
+        links.classList.remove("open");
 
-        menuToggle.setAttribute(
+        toggle.setAttribute(
             "aria-expanded",
             "false"
         );
 
-        menuToggle.innerHTML =
+        toggle.innerHTML =
             '<i class="fa-solid fa-bars"></i>';
 
     }
 
-    menuToggle.addEventListener("click", () => {
+    toggle.addEventListener("click", () => {
 
-        const isOpen = navLinks.classList.toggle("open");
+        const isOpen = links.classList.toggle("open");
 
-        menuToggle.setAttribute(
+        toggle.setAttribute(
             "aria-expanded",
             String(isOpen)
         );
 
-        menuToggle.innerHTML = isOpen
+        toggle.innerHTML = isOpen
+
             ? '<i class="fa-solid fa-xmark"></i>'
+
             : '<i class="fa-solid fa-bars"></i>';
 
     });
 
-    navLinks.querySelectorAll("a").forEach(link => {
+    links.querySelectorAll("a").forEach(link => {
 
         link.addEventListener("click", closeMenu);
 
@@ -233,12 +409,22 @@ function initializeNavigation() {
 
     });
 
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 900) {
+
+            closeMenu();
+
+        }
+
+    });
+
 }
 
 
-/* ========================================
+/* =========================================
    SCROLL EFFECTS
-======================================== */
+========================================= */
 
 function initializeScrollEffects() {
 
@@ -260,19 +446,24 @@ function initializeScrollEffects() {
         ".nav-links a"
     );
 
+    let scheduled = false;
+
     function updateScroll() {
 
         const scrollY = window.scrollY;
 
-        const scrollHeight =
+        const totalHeight =
             document.documentElement.scrollHeight -
             window.innerHeight;
 
-        const percentage = scrollHeight > 0
-            ? (scrollY / scrollHeight) * 100
+        const percentage = totalHeight > 0
+
+            ? (scrollY / totalHeight) * 100
+
             : 0;
 
-        progress.style.width = `${percentage}%`;
+        progress.style.width =
+            `${Math.min(100, Math.max(0, percentage))}%`;
 
         navbar.classList.toggle(
             "scrolled",
@@ -288,7 +479,10 @@ function initializeScrollEffects() {
 
         sections.forEach(section => {
 
-            if (scrollY >= section.offsetTop - 150) {
+            if (
+                section.getBoundingClientRect().top
+                <= 160
+            ) {
 
                 currentSection = section.id;
 
@@ -298,33 +492,69 @@ function initializeScrollEffects() {
 
         navLinks.forEach(link => {
 
+            const active =
+
+                link.getAttribute("href") ===
+                `#${currentSection}`;
+
             link.classList.toggle(
                 "active",
-                link.getAttribute("href") ===
-                    `#${currentSection}`
+                active
             );
 
+            if (active) {
+
+                link.setAttribute(
+                    "aria-current",
+                    "location"
+                );
+
+            } else {
+
+                link.removeAttribute("aria-current");
+
+            }
+
         });
+
+        scheduled = false;
 
     }
 
     window.addEventListener(
+
         "scroll",
-        updateScroll,
+
+        () => {
+
+            if (!scheduled) {
+
+                scheduled = true;
+
+                requestAnimationFrame(updateScroll);
+
+            }
+
+        },
+
         { passive: true }
+
     );
 
     window.addEventListener("resize", updateScroll);
 
     backToTop.addEventListener("click", () => {
 
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
-
         window.scrollTo({
+
             top: 0,
-            behavior: reducedMotion ? "auto" : "smooth"
+
+            behavior: reducedMotion.matches
+
+                ? "auto"
+
+                : "smooth"
+
         });
 
     });
@@ -334,26 +564,26 @@ function initializeScrollEffects() {
 }
 
 
-/* ========================================
-   REVEAL ANIMATIONS
-======================================== */
+/* =========================================
+   SCROLL REVEAL
+========================================= */
 
 function initializeReveal() {
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
     if (
-        reducedMotion ||
+        reducedMotion.matches ||
         !("IntersectionObserver" in window)
     ) {
+
         return;
+
     }
 
     document.documentElement.classList.add("js");
 
-    const elements = document.querySelectorAll(".reveal");
+    const elements = document.querySelectorAll(
+        ".reveal"
+    );
 
     const observer = new IntersectionObserver(
 
@@ -363,9 +593,13 @@ function initializeReveal() {
 
                 if (entry.isIntersecting) {
 
-                    entry.target.classList.add("visible");
+                    entry.target.classList.add(
+                        "visible"
+                    );
 
-                    observer.unobserve(entry.target);
+                    observer.unobserve(
+                        entry.target
+                    );
 
                 }
 
@@ -374,7 +608,9 @@ function initializeReveal() {
         },
 
         {
+
             threshold: 0.08
+
         }
 
     );
@@ -388,27 +624,29 @@ function initializeReveal() {
 }
 
 
-/* ========================================
+/* =========================================
    TIMELINE GENERATOR
-======================================== */
+========================================= */
 
 function renderTimeline() {
 
-    const timeline = document.getElementById(
+    const container = document.getElementById(
         "timeline-items"
     );
 
     CONFIG.timeline.forEach(item => {
 
-        const element = document.createElement("article");
+        const article = document.createElement(
+            "article"
+        );
 
-        element.className = "timeline-item reveal";
+        article.className = "timeline-item reveal";
 
-        element.innerHTML = `
+        article.innerHTML = `
 
-            <span class="timeline-dot"></span>
+            <div class="timeline-node"></div>
 
-            <div class="timeline-content">
+            <div class="timeline-card">
 
                 <span class="timeline-phase"></span>
 
@@ -416,85 +654,135 @@ function renderTimeline() {
 
                 <p></p>
 
-                <span class="timeline-date"></span>
+                <span class="timeline-date">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <span></span>
+
+                </span>
 
             </div>
 
         `;
 
-        element.querySelector(
+        article.querySelector(
             ".timeline-phase"
         ).textContent = item.phase;
 
-        element.querySelector(
-            "h3"
-        ).textContent = item.title;
+        const heading = article.querySelector("h3");
 
-        element.querySelector(
+        const icon = document.createElement("i");
+
+        icon.className = `fa-solid ${item.icon}`;
+
+        icon.setAttribute("aria-hidden", "true");
+
+        icon.style.marginRight = "10px";
+
+        icon.style.color = "var(--cyan)";
+
+        heading.append(
+
+            icon,
+
+            document.createTextNode(item.title)
+
+        );
+
+        article.querySelector(
             "p"
         ).textContent = item.description;
 
-        element.querySelector(
-            ".timeline-date"
+        article.querySelector(
+            ".timeline-date span"
         ).textContent = item.date;
 
-        timeline.appendChild(element);
+        container.appendChild(article);
 
     });
 
 }
 
 
-/* ========================================
+/* =========================================
    COMMITTEE GENERATOR
-======================================== */
+========================================= */
 
 function renderCommittee() {
 
-    const committee = document.getElementById(
+    const container = document.getElementById(
         "committee-items"
     );
 
     CONFIG.committee.forEach((member, index) => {
 
-        const card = document.createElement("article");
+        const card = document.createElement(
+            "article"
+        );
 
         card.className = "member-card reveal";
 
         card.innerHTML = `
 
-            <div class="member-photo">
+            <div class="member-header">
 
-                <i class="fa-solid fa-user-astronaut"></i>
+                <span class="member-id"></span>
+
+                <span class="status-dot"></span>
 
             </div>
 
-            <span class="member-id"></span>
+            <div class="member-avatar">
+
+                <div class="avatar-ring"></div>
+
+                <div class="avatar-ring second"></div>
+
+                <div class="member-photo">
+
+                    <i class="fa-solid fa-user-astronaut"></i>
+
+                </div>
+
+            </div>
 
             <h3></h3>
 
             <p class="member-role"></p>
 
-            <div class="member-social"></div>
+            <div class="member-footer">
+
+                <span>CREW PROFILE</span>
+
+                <div class="member-social"></div>
+
+            </div>
 
         `;
 
-        card.querySelector(".member-id").textContent =
+        card.querySelector(
+            ".member-id"
+        ).textContent =
+
             `CREW-${String(index + 1).padStart(3, "0")}`;
 
-        card.querySelector("h3").textContent =
-            member.name;
+        card.querySelector(
+            "h3"
+        ).textContent = member.name;
 
-        card.querySelector(".member-role").textContent =
-            member.role;
+        card.querySelector(
+            ".member-role"
+        ).textContent = member.role;
+
+
+        /* Add committee member photograph */
 
         if (member.image) {
 
             const image = document.createElement("img");
 
-            image.src = member.image;
             image.alt = member.name;
-            image.loading = "lazy";
 
             image.addEventListener("load", () => {
 
@@ -504,58 +792,69 @@ function renderCommittee() {
 
             });
 
+            image.src = member.image;
+
         }
 
-        const socials = card.querySelector(".member-social");
+
+        /* Social links */
+
+        const socials = card.querySelector(
+            ".member-social"
+        );
 
         if (member.email) {
 
-            const emailLink = document.createElement("a");
+            const email = document.createElement("a");
 
-            emailLink.href = `mailto:${member.email}`;
+            email.href = `mailto:${member.email}`;
 
-            emailLink.setAttribute(
+            email.setAttribute(
                 "aria-label",
                 `Email ${member.name}`
             );
 
-            emailLink.innerHTML =
+            email.innerHTML =
+
                 '<i class="fa-regular fa-envelope"></i>';
 
-            socials.appendChild(emailLink);
+            socials.appendChild(email);
 
         }
 
         if (member.linkedin) {
 
-            const linkedIn = document.createElement("a");
+            const linkedin = document.createElement("a");
 
-            linkedIn.href = member.linkedin;
-            linkedIn.target = "_blank";
-            linkedIn.rel = "noopener noreferrer";
+            linkedin.href = member.linkedin;
 
-            linkedIn.setAttribute(
+            linkedin.target = "_blank";
+
+            linkedin.rel = "noopener noreferrer";
+
+            linkedin.setAttribute(
                 "aria-label",
-                `${member.name} LinkedIn`
+                `${member.name} on LinkedIn`
             );
 
-            linkedIn.innerHTML =
+            linkedin.innerHTML =
+
                 '<i class="fa-brands fa-linkedin-in"></i>';
 
-            socials.appendChild(linkedIn);
+            socials.appendChild(linkedin);
 
         }
 
-        committee.appendChild(card);
+        container.appendChild(card);
 
     });
 
 }
 
 
-/* ========================================
-   SOCIAL MEDIA LINKS
-======================================== */
+/* =========================================
+   SOCIAL MEDIA
+========================================= */
 
 function renderSocialLinks() {
 
@@ -566,13 +865,17 @@ function renderSocialLinks() {
     const icons = {
 
         facebook: "fa-facebook-f",
+
         instagram: "fa-instagram",
+
         linkedin: "fa-linkedin-in",
+
         youtube: "fa-youtube"
 
     };
 
     Object.entries(CONFIG.socialLinks).forEach(
+
         ([platform, url]) => {
 
             if (!url) return;
@@ -580,7 +883,9 @@ function renderSocialLinks() {
             const link = document.createElement("a");
 
             link.href = url;
+
             link.target = "_blank";
+
             link.rel = "noopener noreferrer";
 
             link.setAttribute(
@@ -589,89 +894,84 @@ function renderSocialLinks() {
             );
 
             link.innerHTML =
+
                 `<i class="fa-brands ${icons[platform]}"></i>`;
 
             container.appendChild(link);
 
         }
+
     );
 
 }
 
 
-/* ========================================
-   REGISTRATION AND DOCUMENT LINKS
-======================================== */
+/* =========================================
+   DOCUMENT AND REGISTRATION LINKS
+========================================= */
 
 function configureLinks() {
 
-    const registrationLink = document.getElementById(
-        "registration-link"
-    );
+    function configureLink(id, url) {
 
-    const guidelinesLink = document.getElementById(
-        "guidelines-link"
-    );
+        const link = document.getElementById(id);
 
-    const proposalLink = document.getElementById(
-        "proposal-link"
-    );
-
-    function configureExternalLink(element, url) {
+        if (!link) return;
 
         if (url) {
 
-            element.href = url;
-            element.target = "_blank";
-            element.rel = "noopener noreferrer";
+            link.href = url;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            link.classList.remove("is-disabled");
+
+            link.removeAttribute("aria-disabled");
 
         } else {
 
-            element.removeAttribute("href");
+            link.removeAttribute("href");
 
-            element.setAttribute(
+            link.removeAttribute("target");
+
+            link.setAttribute(
                 "aria-disabled",
                 "true"
             );
 
-            element.classList.add("is-disabled");
+            link.classList.add("is-disabled");
 
         }
 
     }
 
-    configureExternalLink(
-        guidelinesLink,
+    configureLink(
+
+        "guidelines-link",
+
         CONFIG.guidelinesURL
+
     );
 
-    configureExternalLink(
-        proposalLink,
+    configureLink(
+
+        "proposal-link",
+
         CONFIG.proposalURL
+
     );
 
-    configureExternalLink(
-        registrationLink,
-        CONFIG.registrationURL
-    );
-
-    if (CONFIG.registrationURL) {
-
-        registrationLink.innerHTML = `
-
-            Register Now
-            <i class="fa-solid fa-arrow-right"></i>
-
-        `;
-
-    }
+    // Registration availability is handled
+    // by initializeCountdown().
 
 }
 
 
-/* ========================================
-   COUNTDOWN TIMER
-======================================== */
+/* =========================================
+   COUNTDOWN
+========================================= */
 
 function initializeCountdown() {
 
@@ -679,29 +979,95 @@ function initializeCountdown() {
         "registration-status"
     );
 
-    const daysElement = document.getElementById("days");
-    const hoursElement = document.getElementById("hours");
-    const minutesElement = document.getElementById("minutes");
-    const secondsElement = document.getElementById("seconds");
+    const link = document.getElementById(
+        "registration-link"
+    );
+
+    const days = document.getElementById("days");
+
+    const hours = document.getElementById("hours");
+
+    const minutes = document.getElementById("minutes");
+
+    const seconds = document.getElementById("seconds");
+
+
+    function setRegistrationState(open) {
+
+        if (open && CONFIG.registrationURL) {
+
+            link.href = CONFIG.registrationURL;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            link.removeAttribute("aria-disabled");
+
+            link.classList.remove("is-disabled");
+
+            link.innerHTML = `
+
+                Register Now
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            `;
+
+        } else {
+
+            link.removeAttribute("href");
+
+            link.removeAttribute("target");
+
+            link.setAttribute(
+                "aria-disabled",
+                "true"
+            );
+
+            link.classList.add("is-disabled");
+
+            link.innerHTML = `
+
+                Registration Coming Soon
+
+                <i class="fa-solid fa-lock"></i>
+
+            `;
+
+        }
+
+    }
 
     if (!CONFIG.registrationDate) {
 
+        setRegistrationState(
+            Boolean(CONFIG.registrationURL)
+        );
+
         status.textContent = CONFIG.registrationURL
-            ? "Registration is available."
-            : "Registration details coming soon.";
+
+            ? "Registration is now open."
+
+            : "Awaiting official mission launch.";
 
         return;
 
     }
 
     const targetDate = new Date(
+
         CONFIG.registrationDate
+
     ).getTime();
 
     if (!Number.isFinite(targetDate)) {
 
         status.textContent =
+
             "Registration date to be confirmed.";
+
+        setRegistrationState(false);
 
         return;
 
@@ -709,20 +1075,29 @@ function initializeCountdown() {
 
     let timer;
 
+    let registrationOpen = null;
+
     function updateCountdown() {
 
         const difference = targetDate - Date.now();
 
         if (difference <= 0) {
 
-            daysElement.textContent = "00";
-            hoursElement.textContent = "00";
-            minutesElement.textContent = "00";
-            secondsElement.textContent = "00";
+            days.textContent = "00";
+
+            hours.textContent = "00";
+
+            minutes.textContent = "00";
+
+            seconds.textContent = "00";
 
             status.textContent = CONFIG.registrationURL
-                ? "Registration is now available."
+
+                ? "Mission access granted. Registration is open."
+
                 : "Official registration link coming soon.";
+
+            setRegistrationState(true);
 
             clearInterval(timer);
 
@@ -730,36 +1105,49 @@ function initializeCountdown() {
 
         }
 
-        const days = Math.floor(
-            difference / (1000 * 60 * 60 * 24)
+        if (registrationOpen !== false) {
+
+            setRegistrationState(false);
+
+            registrationOpen = false;
+
+        }
+
+        const d = Math.floor(
+
+            difference / 86400000
+
         );
 
-        const hours = Math.floor(
-            (difference / (1000 * 60 * 60)) % 24
+        const h = Math.floor(
+
+            difference / 3600000 % 24
+
         );
 
-        const minutes = Math.floor(
-            (difference / (1000 * 60)) % 60
+        const m = Math.floor(
+
+            difference / 60000 % 60
+
         );
 
-        const seconds = Math.floor(
-            (difference / 1000) % 60
+        const s = Math.floor(
+
+            difference / 1000 % 60
+
         );
 
-        daysElement.textContent =
-            String(days).padStart(2, "0");
+        days.textContent = String(d).padStart(2, "0");
 
-        hoursElement.textContent =
-            String(hours).padStart(2, "0");
+        hours.textContent = String(h).padStart(2, "0");
 
-        minutesElement.textContent =
-            String(minutes).padStart(2, "0");
+        minutes.textContent = String(m).padStart(2, "0");
 
-        secondsElement.textContent =
-            String(seconds).padStart(2, "0");
+        seconds.textContent = String(s).padStart(2, "0");
 
         status.textContent =
-            "Countdown to registration opening.";
+
+            "Countdown to mission launch.";
 
     }
 
@@ -770,23 +1158,25 @@ function initializeCountdown() {
 }
 
 
-/* ========================================
-   FAQ
-======================================== */
+/* =========================================
+   FAQ ACCORDION
+========================================= */
 
 function initializeFAQ() {
 
-    const questions = document.querySelectorAll(".faq-item");
+    const items = document.querySelectorAll(
+        ".faq-item"
+    );
 
-    questions.forEach(question => {
+    items.forEach(item => {
 
-        question.addEventListener("toggle", () => {
+        item.addEventListener("toggle", () => {
 
-            if (question.open) {
+            if (item.open) {
 
-                questions.forEach(other => {
+                items.forEach(other => {
 
-                    if (other !== question) {
+                    if (other !== item) {
 
                         other.open = false;
 
@@ -803,55 +1193,57 @@ function initializeFAQ() {
 }
 
 
-/* ========================================
-   ANIMATED 3D DNA HELIX
-======================================== */
+/* =========================================
+   SHARED CANVAS ANIMATION SYSTEM
 
-function initializeDNA() {
+   Supports:
+   - High-DPI displays
+   - Responsive canvas resizing
+   - Reduced motion
+   - Off-screen animation pausing
+========================================= */
 
-    const canvas = document.getElementById("dna-canvas");
+function createCanvasAnimation(
+    canvasId,
+    drawFunction,
+    resizeFunction
+) {
+
+    const canvas = document.getElementById(canvasId);
+
+    if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
 
     if (!ctx) return;
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
-
     let width = 0;
+
     let height = 0;
 
-    let animationFrame = null;
-    let inView = true;
+    let frameId = null;
 
-    const particleCount = 55;
+    let visible = true;
 
-    const particles = Array.from(
-        { length: particleCount },
-        () => ({
+    let elapsed = 0;
 
-            angle: Math.random() * Math.PI * 2,
+    let lastTime = null;
 
-            radius: 0.32 + Math.random() * 0.17,
-
-            size: 0.6 + Math.random() * 1.7,
-
-            speed: 0.1 + Math.random() * 0.3
-
-        })
-    );
 
     function resizeCanvas() {
 
         const rect = canvas.getBoundingClientRect();
 
         const dpr = Math.min(
+
             window.devicePixelRatio || 1,
+
             2
+
         );
 
         width = rect.width;
+
         height = rect.height;
 
         canvas.width = Math.round(width * dpr);
@@ -859,139 +1251,552 @@ function initializeDNA() {
         canvas.height = Math.round(height * dpr);
 
         ctx.setTransform(
+
             dpr, 0,
+
             0, dpr,
+
             0, 0
+
+        );
+
+        if (resizeFunction) {
+
+            resizeFunction(width, height);
+
+        }
+
+        drawFunction(
+
+            ctx,
+
+            width,
+
+            height,
+
+            elapsed,
+
+            0
+
         );
 
     }
 
-    function drawDNA(time) {
 
-        ctx.clearRect(
-            0,
-            0,
+    function animate(time) {
+
+        frameId = null;
+
+        const delta = lastTime === null
+
+            ? 0
+
+            : Math.min(time - lastTime, 50);
+
+        lastTime = time;
+
+        elapsed += delta;
+
+        drawFunction(
+
+            ctx,
+
             width,
-            height
+
+            height,
+
+            elapsed,
+
+            delta
+
         );
 
-        const t = reducedMotion.matches
-            ? 0.6
-            : time * 0.00065;
+        if (
 
-        const centerX = width / 2;
-        const centerY = height / 2;
+            visible &&
 
-        const helixHeight = height * 0.72;
-        const amplitude = width * 0.145;
+            !document.hidden &&
 
-        const segments = 48;
+            !reducedMotion.matches
 
-        const strandA = [];
-        const strandB = [];
+        ) {
 
-        // Orbiting particles
+            frameId = requestAnimationFrame(animate);
 
-        particles.forEach(particle => {
+        }
 
-            const angle =
-                particle.angle +
-                t * particle.speed;
+    }
 
-            const x =
-                centerX +
-                Math.cos(angle) *
-                width *
-                particle.radius;
 
-            const y =
-                centerY +
-                Math.sin(angle) *
-                height *
-                particle.radius;
+    function updateAnimation() {
+
+        if (frameId !== null) {
+
+            cancelAnimationFrame(frameId);
+
+            frameId = null;
+
+        }
+
+        lastTime = null;
+
+        if (
+
+            visible &&
+
+            !document.hidden &&
+
+            !reducedMotion.matches
+
+        ) {
+
+            frameId = requestAnimationFrame(animate);
+
+        } else {
+
+            drawFunction(
+
+                ctx,
+
+                width,
+
+                height,
+
+                elapsed,
+
+                0
+
+            );
+
+        }
+
+    }
+
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                visible = entries[0].isIntersecting;
+
+                updateAnimation();
+
+            }
+
+        );
+
+        observer.observe(canvas);
+
+    }
+
+    if ("ResizeObserver" in window) {
+
+        const observer = new ResizeObserver(
+
+            resizeCanvas
+
+        );
+
+        observer.observe(canvas);
+
+    } else {
+
+        window.addEventListener(
+
+            "resize",
+
+            resizeCanvas
+
+        );
+
+    }
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        updateAnimation
+
+    );
+
+    if (reducedMotion.addEventListener) {
+
+        reducedMotion.addEventListener(
+
+            "change",
+
+            updateAnimation
+
+        );
+
+    }
+
+    resizeCanvas();
+
+    updateAnimation();
+
+}
+
+
+/* =========================================
+   GRAPHIC 01 - ANIMATED STAR FIELD
+========================================= */
+
+function initializeStars() {
+
+    let stars = [];
+
+
+    function generateStars(width, height) {
+
+        const count = Math.min(
+
+            220,
+
+            Math.max(
+
+                70,
+
+                Math.floor(width * height / 9000)
+
+            )
+
+        );
+
+        stars = Array.from(
+
+            { length: count },
+
+            () => ({
+
+                x: Math.random() * width,
+
+                y: Math.random() * height,
+
+                radius: 0.4 + Math.random() * 1.3,
+
+                alpha: 0.25 + Math.random() * 0.65,
+
+                speed: 0.2 + Math.random() * 1.0,
+
+                phase: Math.random() * Math.PI * 2,
+
+                drift: 0.001 + Math.random() * 0.008
+
+            })
+
+        );
+
+    }
+
+
+    function drawStars(
+        ctx,
+        width,
+        height,
+        time,
+        delta
+    ) {
+
+        ctx.clearRect(
+
+            0, 0, width, height
+
+        );
+
+        stars.forEach(star => {
+
+            star.y += star.drift * delta;
+
+            if (star.y > height) {
+
+                star.y = 0;
+
+            }
+
+            const twinkle =
+
+                0.65 +
+
+                0.35 *
+
+                Math.sin(
+
+                    time * 0.001 *
+
+                    star.speed +
+
+                    star.phase
+
+                );
 
             ctx.beginPath();
 
             ctx.arc(
-                x,
-                y,
-                particle.size,
+
+                star.x,
+
+                star.y,
+
+                star.radius,
+
                 0,
+
                 Math.PI * 2
+
             );
 
             ctx.fillStyle =
-                "rgba(54, 133, 150, 0.35)";
+
+                `rgba(175, 224, 255, ${star.alpha * twinkle})`;
 
             ctx.fill();
 
         });
 
-        // Calculate two rotating DNA strands
+    }
+
+
+    createCanvasAnimation(
+
+        "star-canvas",
+
+        drawStars,
+
+        generateStars
+
+    );
+
+}
+
+
+/* =========================================
+   GRAPHIC 02 - DNA HOLOGRAM
+========================================= */
+
+function initializeDNA() {
+
+    const particles = Array.from(
+
+        { length: 45 },
+
+        () => ({
+
+            angle: Math.random() * Math.PI * 2,
+
+            radius: 0.25 + Math.random() * 0.20,
+
+            size: 0.7 + Math.random() * 1.5,
+
+            speed: 0.08 + Math.random() * 0.2
+
+        })
+
+    );
+
+
+    function drawDNA(
+        ctx,
+        width,
+        height,
+        time
+    ) {
+
+        ctx.clearRect(
+
+            0, 0, width, height
+
+        );
+
+        const centerX = width / 2;
+
+        const centerY = height / 2;
+
+        const size = Math.min(width, height);
+
+        const amplitude = size * 0.155;
+
+        const helixHeight = height * 0.68;
+
+        const phase =
+
+            reducedMotion.matches
+
+                ? 0.6
+
+                : time * 0.001;
+
+        const segments = 64;
+
+        const strandA = [];
+
+        const strandB = [];
+
+
+        /* Orbiting particles */
+
+        particles.forEach(particle => {
+
+            const angle =
+
+                particle.angle +
+
+                phase * particle.speed;
+
+            const x =
+
+                centerX +
+
+                Math.cos(angle) *
+
+                size *
+
+                particle.radius;
+
+            const y =
+
+                centerY +
+
+                Math.sin(angle) *
+
+                size *
+
+                particle.radius;
+
+            ctx.beginPath();
+
+            ctx.arc(
+
+                x,
+
+                y,
+
+                particle.size,
+
+                0,
+
+                Math.PI * 2
+
+            );
+
+            ctx.fillStyle =
+
+                "rgba(117, 207, 249, 0.35)";
+
+            ctx.fill();
+
+        });
+
+
+        /* DNA geometry */
 
         for (let i = 0; i <= segments; i++) {
 
             const progress = i / segments;
 
             const angle =
-                progress * Math.PI * 5 + t;
+
+                progress * Math.PI * 5 +
+
+                phase;
 
             const y =
+
                 centerY -
+
                 helixHeight / 2 +
+
                 progress * helixHeight;
 
             const x1 =
+
                 centerX +
-                Math.sin(angle) * amplitude;
+
+                Math.sin(angle) *
+
+                amplitude;
 
             const x2 =
-                centerX -
-                Math.sin(angle) * amplitude;
 
-            const depth1 = Math.cos(angle);
-            const depth2 = -depth1;
+                centerX -
+
+                Math.sin(angle) *
+
+                amplitude;
+
+            const z1 = Math.cos(angle);
+
+            const z2 = -z1;
 
             strandA.push({
+
                 x: x1,
+
                 y,
-                depth: depth1
+
+                z: z1
+
             });
 
             strandB.push({
+
                 x: x2,
+
                 y,
-                depth: depth2
+
+                z: z2
+
             });
 
-            // Molecular connecting rods
 
-            if (i % 2 === 0) {
+            /* Molecular bonds */
 
-                const gradient = ctx.createLinearGradient(
-                    x1, y, x2, y
-                );
+            if (i % 3 === 0) {
+
+                const gradient =
+
+                    ctx.createLinearGradient(
+
+                        x1, y,
+
+                        x2, y
+
+                    );
 
                 gradient.addColorStop(
+
                     0,
-                    "rgba(38, 119, 131, 0.6)"
+
+                    "#74d4ff"
+
                 );
 
                 gradient.addColorStop(
+
                     0.5,
-                    "rgba(130, 193, 205, 0.3)"
+
+                    "#32618c"
+
                 );
 
                 gradient.addColorStop(
+
                     1,
-                    "rgba(38, 119, 131, 0.6)"
+
+                    "#9aeaff"
+
                 );
 
                 ctx.beginPath();
+
                 ctx.moveTo(x1, y);
+
                 ctx.lineTo(x2, y);
 
-                ctx.lineWidth = 1.3;
+                ctx.lineWidth = 1.2;
+
                 ctx.strokeStyle = gradient;
 
                 ctx.stroke();
@@ -1000,18 +1805,26 @@ function initializeDNA() {
 
         }
 
-        // Draw the two backbone strands
+
+        /* DNA backbone strands */
 
         function drawStrand(points, color) {
 
-            for (let i = 0; i < points.length - 1; i++) {
+            for (
+
+                let i = 0;
+
+                i < points.length - 1;
+
+                i++
+
+            ) {
 
                 const point = points[i];
 
                 const next = points[i + 1];
 
-                const depth =
-                    (point.depth + 1) / 2;
+                const depth = (point.z + 1) / 2;
 
                 ctx.beginPath();
 
@@ -1022,162 +1835,404 @@ function initializeDNA() {
                 ctx.lineWidth = 1.5 + depth * 3;
 
                 ctx.strokeStyle =
-                    `rgba(${color}, ${0.3 + depth * 0.65})`;
+
+                    `rgba(${color}, ${0.25 + depth * 0.7})`;
 
                 ctx.lineCap = "round";
+
+                ctx.shadowColor = "#6ecaff";
+
+                ctx.shadowBlur = 5 + depth * 5;
 
                 ctx.stroke();
 
             }
 
+            ctx.shadowBlur = 0;
+
         }
 
-        drawStrand(strandA, "25, 91, 108");
-        drawStrand(strandB, "58, 160, 177");
+        drawStrand(
 
-        // Draw molecular nodes from back to front
+            strandA,
+
+            "109, 208, 255"
+
+        );
+
+        drawStrand(
+
+            strandB,
+
+            "75, 150, 226"
+
+        );
+
+
+        /* Molecular nodes */
 
         const nodes = [
-            ...strandA.filter((_, i) => i % 2 === 0),
-            ...strandB.filter((_, i) => i % 2 === 0)
+
+            ...strandA.filter(
+
+                (_, i) => i % 3 === 0
+
+            ),
+
+            ...strandB.filter(
+
+                (_, i) => i % 3 === 0
+
+            )
+
         ];
 
         nodes.sort(
-            (a, b) => a.depth - b.depth
+
+            (a, b) => a.z - b.z
+
         );
 
         nodes.forEach(node => {
 
-            const depth = (node.depth + 1) / 2;
+            const depth =
 
-            const radius = 2 + depth * 3.5;
+                (node.z + 1) / 2;
 
-            const gradient = ctx.createRadialGradient(
+            const radius =
 
-                node.x - radius * 0.3,
-                node.y - radius * 0.3,
+                2 + depth * 4;
+
+            const gradient =
+
+                ctx.createRadialGradient(
+
+                    node.x - radius * 0.3,
+
+                    node.y - radius * 0.3,
+
+                    0,
+
+                    node.x,
+
+                    node.y,
+
+                    radius
+
+                );
+
+            gradient.addColorStop(
+
                 0,
 
-                node.x,
-                node.y,
-                radius
+                "#e0fbff"
 
             );
 
             gradient.addColorStop(
-                0,
-                "#f4ffff"
+
+                0.35,
+
+                "#80d8ff"
+
             );
 
             gradient.addColorStop(
-                0.4,
-                "#78bbc7"
-            );
 
-            gradient.addColorStop(
                 1,
-                "#2c7485"
+
+                "#22618c"
+
             );
 
             ctx.beginPath();
 
             ctx.arc(
+
                 node.x,
+
                 node.y,
+
                 radius,
+
                 0,
+
                 Math.PI * 2
+
             );
 
             ctx.fillStyle = gradient;
+
+            ctx.shadowColor = "#65cfff";
+
+            ctx.shadowBlur = depth * 10;
 
             ctx.fill();
 
         });
 
-    }
-
-    function animate(time) {
-
-        animationFrame = null;
-
-        drawDNA(time);
-
-        if (
-            !reducedMotion.matches &&
-            inView &&
-            !document.hidden
-        ) {
-
-            animationFrame =
-                requestAnimationFrame(animate);
-
-        }
+        ctx.shadowBlur = 0;
 
     }
 
-    function restartAnimation() {
 
-        if (animationFrame !== null) {
+    createCanvasAnimation(
 
-            cancelAnimationFrame(animationFrame);
+        "dna-canvas",
 
-            animationFrame = null;
+        drawDNA
 
-        }
-
-        drawDNA(performance.now());
-
-        if (
-            !reducedMotion.matches &&
-            inView &&
-            !document.hidden
-        ) {
-
-            animationFrame =
-                requestAnimationFrame(animate);
-
-        }
-
-    }
-
-    function handleResize() {
-
-        resizeCanvas();
-        restartAnimation();
-
-    }
-
-    window.addEventListener(
-        "resize",
-        handleResize
     );
 
-    document.addEventListener(
-        "visibilitychange",
-        restartAnimation
-    );
+}
 
-    reducedMotion.addEventListener(
-        "change",
-        restartAnimation
-    );
 
-    if ("IntersectionObserver" in window) {
+/* =========================================
+   GRAPHIC 03 - MOLECULAR NETWORK
+========================================= */
 
-        const observer = new IntersectionObserver(entries => {
+function initializeNetwork() {
 
-            inView = entries[0].isIntersecting;
+    let nodes = [];
 
-            restartAnimation();
+
+    function generateNodes(width, height) {
+
+        const numberOfNodes = Math.min(
+
+            65,
+
+            Math.max(
+
+                25,
+
+                Math.floor(width * height / 22000)
+
+            )
+
+        );
+
+        nodes = Array.from(
+
+            { length: numberOfNodes },
+
+            () => ({
+
+                x: Math.random() * width,
+
+                y: Math.random() * height,
+
+                vx: (Math.random() - 0.5) * 0.025,
+
+                vy: (Math.random() - 0.5) * 0.025,
+
+                size: 1 + Math.random() * 2
+
+            })
+
+        );
+
+    }
+
+
+    function drawNetwork(
+        ctx,
+        width,
+        height,
+        time,
+        delta
+    ) {
+
+        ctx.clearRect(
+
+            0, 0, width, height
+
+        );
+
+
+        /* Move network nodes */
+
+        nodes.forEach(node => {
+
+            node.x += node.vx * delta;
+
+            node.y += node.vy * delta;
+
+            if (
+
+                node.x <= 0 ||
+
+                node.x >= width
+
+            ) {
+
+                node.vx *= -1;
+
+            }
+
+            if (
+
+                node.y <= 0 ||
+
+                node.y >= height
+
+            ) {
+
+                node.vy *= -1;
+
+            }
+
+            node.x = Math.max(
+
+                0,
+
+                Math.min(width, node.x)
+
+            );
+
+            node.y = Math.max(
+
+                0,
+
+                Math.min(height, node.y)
+
+            );
 
         });
 
-        observer.observe(canvas);
+
+        /* Connect nearby molecular nodes */
+
+        const maxDistance = 155;
+
+        for (
+
+            let i = 0;
+
+            i < nodes.length;
+
+            i++
+
+        ) {
+
+            for (
+
+                let j = i + 1;
+
+                j < nodes.length;
+
+                j++
+
+            ) {
+
+                const dx =
+
+                    nodes[i].x -
+
+                    nodes[j].x;
+
+                const dy =
+
+                    nodes[i].y -
+
+                    nodes[j].y;
+
+                const distance =
+
+                    Math.sqrt(
+
+                        dx * dx +
+
+                        dy * dy
+
+                    );
+
+                if (distance < maxDistance) {
+
+                    const opacity =
+
+                        (1 - distance / maxDistance) *
+
+                        0.35;
+
+                    ctx.beginPath();
+
+                    ctx.moveTo(
+
+                        nodes[i].x,
+
+                        nodes[i].y
+
+                    );
+
+                    ctx.lineTo(
+
+                        nodes[j].x,
+
+                        nodes[j].y
+
+                    );
+
+                    ctx.strokeStyle =
+
+                        `rgba(110, 185, 235, ${opacity})`;
+
+                    ctx.lineWidth = 0.8;
+
+                    ctx.stroke();
+
+                }
+
+            }
+
+        }
+
+
+        /* Render nodes */
+
+        nodes.forEach(node => {
+
+            ctx.beginPath();
+
+            ctx.arc(
+
+                node.x,
+
+                node.y,
+
+                node.size,
+
+                0,
+
+                Math.PI * 2
+
+            );
+
+            ctx.fillStyle =
+
+                "rgba(135, 215, 255, 0.75)";
+
+            ctx.shadowColor = "#80d8f4";
+
+            ctx.shadowBlur = 8;
+
+            ctx.fill();
+
+        });
+
+        ctx.shadowBlur = 0;
 
     }
 
-    resizeCanvas();
-    restartAnimation();
+
+    createCanvasAnimation(
+
+        "network-canvas",
+
+        drawNetwork,
+
+        generateNodes
+
+    );
 
 }

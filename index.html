@@ -1,38 +1,73 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#f5f7f8">
+    <meta name="theme-color" content="#081424">
+
     <meta name="description"
-          content="Brainstorm 2027 - A biomedical engineering innovation competition by IEEE EMBS University of Moratuwa.">
+          content="Brainstorm 2027 - Biomedical engineering innovation competition organized by IEEE EMBS University of Moratuwa.">
 
     <title>Brainstorm 2027 | Beyond the Origin</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet">
+
+    <!-- Font Awesome -->
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link rel="stylesheet" href="style.css">
+
     <script src="script.js" defer></script>
+
 </head>
 
 <body>
 
-    <!-- Scroll progress indicator -->
+    <!-- CINEMATIC INTRO -->
+
+    <div class="loader" id="loader" aria-hidden="true">
+
+        <div class="loader-ring"></div>
+
+        <div class="loader-content">
+
+            <i class="fa-solid fa-dna"></i>
+
+            <h2>BRAINSTORM</h2>
+
+            <span>2 0 2 7</span>
+
+            <div class="loading-track">
+                <div class="loading-bar"></div>
+            </div>
+
+            <p>INITIALIZING GENESIS PROTOCOL</p>
+
+        </div>
+
+    </div>
+
+    <!-- SCROLL PROGRESS -->
 
     <div id="scroll-progress"></div>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
 
     <header class="navbar" id="navbar">
 
@@ -40,7 +75,7 @@
 
             <a href="#home" class="brand">
 
-                <div class="brand-symbol">
+                <div class="brand-icon">
                     <i class="fa-solid fa-dna"></i>
                 </div>
 
@@ -63,14 +98,20 @@
             <nav class="nav-links" id="nav-links">
 
                 <a href="#home" class="active">Home</a>
+
                 <a href="#about">About</a>
+
                 <a href="#frontier">Frontier</a>
+
                 <a href="#timeline">Timeline</a>
-                <a href="#committee">Committee</a>
+
+                <a href="#committee">Crew</a>
+
                 <a href="#legacy">Legacy</a>
+
                 <a href="#partners">Partners</a>
 
-                <a href="#register" class="nav-cta">
+                <a href="#register" class="nav-register">
                     Register
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -83,117 +124,217 @@
 
     <main>
 
-        <!-- ================================= -->
-        <!-- HERO SECTION -->
-        <!-- ================================= -->
+        <!-- =========================================
+             01 - HERO / THE AWAKENING
+        ========================================== -->
 
         <section class="hero" id="home">
 
-            <div class="hero-background"></div>
+            <div class="hero-image"></div>
+
+            <canvas class="star-canvas"
+                    id="star-canvas"
+                    aria-hidden="true"></canvas>
+
+            <div class="hero-overlay"></div>
             <div class="hero-grid"></div>
-            <div class="hero-glow"></div>
+
+            <!-- Alien mountain landscape -->
+
+            <svg class="hero-landscape"
+                 viewBox="0 0 1440 320"
+                 preserveAspectRatio="none"
+                 aria-hidden="true">
+
+                <defs>
+
+                    <linearGradient id="mountain-gradient"
+                                    x1="0" y1="0"
+                                    x2="0" y2="1">
+
+                        <stop offset="0%"
+                              stop-color="#203e5c"/>
+
+                        <stop offset="100%"
+                              stop-color="#081424"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <path d="M0 180 L90 115 L180 160
+                         L260 80 L350 145 L430 90
+                         L540 180 L660 100 L750 135
+                         L860 60 L960 120 L1080 40
+                         L1180 145 L1300 85 L1440 175
+                         V320 H0 Z"
+                      fill="url(#mountain-gradient)"
+                      opacity=".55"/>
+
+                <path d="M0 250 L170 185 L320 230
+                         L470 175 L620 240 L760 190
+                         L920 235 L1080 170 L1230 220
+                         L1440 185 V320 H0 Z"
+                      fill="#091728"/>
+
+                <path d="M0 270 L200 240 L420 280
+                         L650 230 L870 270 L1090 240
+                         L1440 280 V320 H0 Z"
+                      fill="#081424"/>
+
+            </svg>
 
             <div class="container hero-container">
 
                 <div class="hero-content">
 
                     <div class="mission-label">
+
                         <span class="status-dot"></span>
-                        MISSION 2027 // THE NEXT EVOLUTION
+
+                        MISSION 2027 / GENESIS PROTOCOL
+
                     </div>
 
-                    <p class="hero-organizer">
+                    <p class="hero-presenter">
+
                         IEEE EMBS UNIVERSITY OF MORATUWA PRESENTS
+
                     </p>
 
                     <h1 class="hero-title">
+
                         BRAINSTORM
+
                         <span class="hero-year">2027</span>
+
                     </h1>
 
+                    <div class="hero-divider"></div>
+
                     <h2 class="hero-tagline">
+
                         Beyond the Origin of Life
+
                     </h2>
 
                     <p class="hero-description">
-                        Every breakthrough begins with a question.
-                        Explore the unknown, challenge the boundaries
-                        of science, and engineer the next chapter
-                        of human healthcare.
+
+                        Beyond the boundaries of the known lies
+                        the next evolution of healthcare.
+                        Discover the unknown, challenge the impossible,
+                        and engineer the extraordinary.
+
                     </p>
 
                     <div class="hero-buttons">
 
-                        <a href="#register" class="btn btn-primary">
+                        <a href="#register"
+                           class="btn btn-primary">
+
                             Begin the Mission
+
                             <i class="fa-solid fa-arrow-right"></i>
+
                         </a>
 
-                        <a href="#about" class="btn btn-outline">
-                            Explore More
+                        <a href="#about"
+                           class="btn btn-outline">
+
+                            Explore the Origin
+
                             <i class="fa-solid fa-chevron-down"></i>
+
                         </a>
 
                     </div>
 
-                    <div class="hero-coordinate">
+                    <div class="hero-coordinates">
 
-                        <span>MISSION ID: BS-2027</span>
-                        <span>SECTOR: BIOMEDICAL</span>
+                        <span>SECTOR // 07</span>
+                        <span>MISSION // BS-2027</span>
+                        <span>STATUS // ACTIVE</span>
 
                     </div>
 
                 </div>
 
-                <!-- Animated visual -->
+                <!-- Animated planet -->
 
                 <div class="hero-visual" aria-hidden="true">
 
-                    <div class="bio-orb">
+                    <div class="planet-system">
 
-                        <div class="orbit orbit-1"></div>
-                        <div class="orbit orbit-2"></div>
-                        <div class="orbit orbit-3"></div>
+                        <div class="planet-halo"></div>
 
-                        <div class="orb-core"></div>
+                        <div class="planet-orbit orbit-one"></div>
 
-                        <canvas id="dna-canvas"></canvas>
+                        <div class="planet-orbit orbit-two"></div>
 
-                        <div class="scan-line"></div>
+                        <div class="planet-orbit orbit-three"></div>
 
-                        <span class="orb-label orb-top">
-                            GENESIS SYSTEM
-                        </span>
+                        <div class="planet">
 
-                        <span class="orb-label orb-bottom">
-                            BIOLOGICAL SCAN // ACTIVE
-                        </span>
+                            <div class="planet-texture"></div>
+                            <div class="planet-shadow"></div>
 
-                        <div class="scan-corner corner-tl"></div>
-                        <div class="scan-corner corner-tr"></div>
-                        <div class="scan-corner corner-bl"></div>
-                        <div class="scan-corner corner-br"></div>
-
-                    </div>
-
-                    <div class="data-card data-card-left">
-
-                        <i class="fa-solid fa-wave-square"></i>
-
-                        <div>
-                            <small>SYSTEM</small>
-                            <strong>ONLINE</strong>
                         </div>
 
-                    </div>
+                        <div class="planet-moon"></div>
 
-                    <div class="data-card data-card-right">
+                        <div class="planet-ring"></div>
 
-                        <i class="fa-solid fa-dna"></i>
+                        <div class="planet-crosshair"></div>
 
-                        <div>
-                            <small>PROJECT</small>
-                            <strong>GENESIS</strong>
+                        <div class="planet-label planet-label-top">
+
+                            CELESTIAL OBJECT // 001
+
+                        </div>
+
+                        <div class="planet-label planet-label-bottom">
+
+                            GENESIS CLASSIFICATION
+
+                        </div>
+
+                        <div class="hud-panel hud-left">
+
+                            <span>BIOSIGNAL</span>
+
+                            <svg viewBox="0 0 110 30">
+
+                                <path d="M0 15 H20 L28 5
+                                         L36 25 L44 10
+                                         L52 15 H70
+                                         L78 4 L85 25
+                                         L93 15 H110"
+                                      fill="none"
+                                      stroke="#82dcff"
+                                      stroke-width="1.5"/>
+
+                            </svg>
+
+                            <strong>DETECTED</strong>
+
+                        </div>
+
+                        <div class="hud-panel hud-right">
+
+                            <span>EXPLORATION STATUS</span>
+
+                            <strong>ONLINE</strong>
+
+                            <div class="signal-bars">
+
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+
+                            </div>
+
                         </div>
 
                     </div>
@@ -203,124 +344,187 @@
             </div>
 
             <a href="#about" class="scroll-indicator">
-                <span>SCROLL TO DISCOVER</span>
+
+                <span>DESCEND INTO THE UNKNOWN</span>
+
                 <i class="fa-solid fa-chevron-down"></i>
+
             </a>
 
         </section>
 
-        <!-- Statistics -->
+        <!-- MISSION STRIP -->
 
-        <section class="stats-bar">
+        <section class="mission-strip">
 
-            <div class="container stats-grid">
+            <div class="container mission-strip-grid">
 
-                <div class="stat">
-                    <h3>2027</h3>
-                    <p>The Next Chapter</p>
+                <div class="mission-stat">
+
+                    <span>01 / DISCOVER</span>
+
+                    <h3>Question the Unknown</h3>
+
                 </div>
 
-                <div class="stat">
-                    <h3>National</h3>
-                    <p>Level Competition</p>
+                <div class="mission-stat">
+
+                    <span>02 / ENGINEER</span>
+
+                    <h3>Design the Future</h3>
+
                 </div>
 
-                <div class="stat">
-                    <h3>Innovation</h3>
-                    <p>Without Boundaries</p>
-                </div>
+                <div class="mission-stat">
 
-                <div class="stat">
-                    <h3>One Mission</h3>
-                    <p>Transform Healthcare</p>
+                    <span>03 / EVOLVE</span>
+
+                    <h3>Transform Healthcare</h3>
+
                 </div>
 
             </div>
 
         </section>
 
-        <!-- ================================= -->
-        <!-- ABOUT SECTION -->
-        <!-- ================================= -->
+        <!-- =========================================
+             02 - ABOUT / THE ORIGIN
+        ========================================== -->
 
-        <section class="section" id="about">
+        <section class="section about-section" id="about">
 
-            <div class="container about-grid">
+            <div class="section-background about-background"></div>
 
-                <div class="about-visual reveal">
+            <div class="section-grid"></div>
 
-                    <div class="about-image">
+            <div class="container about-layout">
 
-                        <div class="image-grid"></div>
+                <div class="dna-visual reveal"
+                     aria-hidden="true">
 
-                        <div class="about-icon">
-                            <i class="fa-solid fa-dna"></i>
+                    <div class="visual-frame">
+
+                        <div class="frame-corner top-left"></div>
+
+                        <div class="frame-corner top-right"></div>
+
+                        <div class="frame-corner bottom-left"></div>
+
+                        <div class="frame-corner bottom-right"></div>
+
+                        <div class="dna-background"></div>
+
+                        <div class="dna-orbit dna-orbit-one"></div>
+
+                        <div class="dna-orbit dna-orbit-two"></div>
+
+                        <div class="dna-orbit dna-orbit-three"></div>
+
+                        <canvas id="dna-canvas"></canvas>
+
+                        <div class="dna-scan-line"></div>
+
+                        <div class="visual-header">
+
+                            <span>GENESIS ARCHIVE</span>
+
+                            <span>SPECIMEN 001</span>
+
                         </div>
 
-                        <div class="image-caption">
+                        <div class="visual-footer">
 
-                            <span>ARCHIVE 001</span>
-                            <h3>The Origin</h3>
-                            <p>Understanding life. Engineering tomorrow.</p>
+                            <span class="status-dot"></span>
+
+                            MOLECULAR SCAN ACTIVE
+
+                        </div>
+
+                        <div class="dna-data">
+
+                            <span>SEQUENCE ANALYSIS</span>
+
+                            <strong>G A T C</strong>
+
+                            <span>HUMAN ORIGIN</span>
 
                         </div>
 
                     </div>
 
-                    <div class="visual-tag">
-                        <span class="status-dot"></span>
-                        DISCOVERY IN PROGRESS
+                    <div class="image-index">
+
+                        FIG. 01 — MOLECULAR GENESIS
+
                     </div>
 
                 </div>
 
                 <div class="about-content reveal">
 
-                    <span class="section-index">
+                    <div class="section-label">
+
+                        <span></span>
+
                         01 / THE ORIGIN
-                    </span>
+
+                    </div>
 
                     <h2 class="section-title">
-                        Where Discovery
-                        <span>Meets Innovation.</span>
+
+                        Every Evolution
+
+                        <span>Begins With an Idea.</span>
+
                     </h2>
 
                     <p>
-                        Brainstorm is a biomedical engineering innovation
-                        competition organized by the IEEE Engineering
-                        in Medicine and Biology Society Student Branch
-                        Chapter of the University of Moratuwa.
+
+                        Brainstorm is a biomedical engineering
+                        innovation competition organized by the
+                        IEEE Engineering in Medicine and Biology
+                        Society Student Branch Chapter of the
+                        University of Moratuwa.
+
                     </p>
 
                     <p>
-                        It brings together young innovators, engineers,
-                        researchers and healthcare enthusiasts to
-                        develop meaningful solutions to real-world
-                        healthcare challenges.
+
+                        It brings together young innovators,
+                        engineers and healthcare enthusiasts
+                        to develop meaningful solutions to
+                        real-world healthcare challenges.
+
                     </p>
 
                     <p>
-                        From intelligent medical devices to advanced
-                        digital healthcare systems, Brainstorm 2027
-                        invites you to redefine what is possible.
+
+                        Brainstorm 2027 invites you to explore
+                        the intersection of biology, engineering
+                        and intelligent technology, transforming
+                        bold ideas into innovations that could
+                        redefine the future of human healthcare.
+
                     </p>
 
-                    <div class="about-buttons">
+                    <div class="about-actions">
 
-                        <a class="btn btn-primary"
-                           id="guidelines-link"
-                           href="#register">
+                        <a id="guidelines-link"
+                           href="#register"
+                           class="btn btn-primary">
 
                             <i class="fa-regular fa-file-pdf"></i>
+
                             Guidelines
 
                         </a>
 
-                        <a class="btn btn-outline"
-                           id="proposal-link"
-                           href="#register">
+                        <a id="proposal-link"
+                           href="#register"
+                           class="btn btn-outline">
 
                             Sample Proposal
+
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
 
                         </a>
@@ -333,27 +537,42 @@
 
         </section>
 
-        <!-- ================================= -->
-        <!-- COMPETITION FRONTIER -->
-        <!-- ================================= -->
+        <!-- =========================================
+             03 - INNOVATION FRONTIER
+        ========================================== -->
 
-        <section class="section soft-section" id="frontier">
+        <section class="section frontier-section"
+                 id="frontier">
 
-            <div class="container">
+            <div class="section-background frontier-background"></div>
+
+            <canvas id="network-canvas"
+                    class="network-canvas"
+                    aria-hidden="true"></canvas>
+
+            <div class="container section-content">
 
                 <div class="section-heading reveal">
 
-                    <span class="section-index">
+                    <div class="section-label">
+
+                        <span></span>
+
                         02 / THE FRONTIER
-                    </span>
+
+                    </div>
 
                     <h2 class="section-title">
-                        Explore the <span>Unknown.</span>
+
+                        Beyond the <span>Known.</span>
+
                     </h2>
 
                     <p>
-                        Discover potential directions for
-                        the next generation of healthcare innovation.
+
+                        Explore the frontiers of biomedical
+                        engineering and discover new possibilities.
+
                     </p>
 
                 </div>
@@ -362,131 +581,237 @@
 
                     <article class="frontier-card reveal">
 
-                        <span class="card-number">01</span>
+                        <div class="card-top">
 
-                        <div class="card-icon">
+                            <span>SECTOR 01</span>
+
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                        </div>
+
+                        <div class="frontier-graphic">
+
+                            <div class="graphic-ring"></div>
+
+                            <div class="graphic-ring inner"></div>
+
                             <i class="fa-solid fa-microchip"></i>
+
                         </div>
 
                         <h3>Medical Devices</h3>
 
                         <p>
-                            Develop intelligent instrumentation,
-                            diagnostic tools, wearable devices
-                            and biomedical hardware.
+
+                            Biomedical instrumentation, wearable
+                            devices, medical sensors and
+                            intelligent diagnostic hardware.
+
                         </p>
 
-                        <span class="card-tag">
-                            HARDWARE / BIOMEDICAL
-                        </span>
+                        <div class="card-bottom">
+
+                            HARDWARE / SYSTEMS
+
+                        </div>
 
                     </article>
 
                     <article class="frontier-card reveal">
 
-                        <span class="card-number">02</span>
+                        <div class="card-top">
 
-                        <div class="card-icon">
+                            <span>SECTOR 02</span>
+
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                        </div>
+
+                        <div class="frontier-graphic">
+
+                            <div class="graphic-ring"></div>
+
+                            <div class="graphic-ring inner"></div>
+
                             <i class="fa-solid fa-brain"></i>
+
                         </div>
 
                         <h3>AI & Digital Health</h3>
 
                         <p>
-                            Create intelligent healthcare platforms,
-                            medical AI applications and
-                            data-driven clinical solutions.
+
+                            Intelligent healthcare platforms,
+                            artificial intelligence and
+                            data-driven medical solutions.
+
                         </p>
 
-                        <span class="card-tag">
-                            SOFTWARE / INTELLIGENCE
-                        </span>
+                        <div class="card-bottom">
+
+                            INTELLIGENCE / DATA
+
+                        </div>
 
                     </article>
 
                     <article class="frontier-card reveal">
 
-                        <span class="card-number">03</span>
+                        <div class="card-top">
 
-                        <div class="card-icon">
+                            <span>SECTOR 03</span>
+
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                        </div>
+
+                        <div class="frontier-graphic">
+
+                            <div class="graphic-ring"></div>
+
+                            <div class="graphic-ring inner"></div>
+
                             <i class="fa-solid fa-heart-pulse"></i>
+
                         </div>
 
                         <h3>Human Augmentation</h3>
 
                         <p>
-                            Explore rehabilitation technology,
-                            assistive systems and solutions
-                            that improve human capabilities.
+
+                            Rehabilitation, prosthetics,
+                            assistive technologies and systems
+                            that enhance human capabilities.
+
                         </p>
 
-                        <span class="card-tag">
+                        <div class="card-bottom">
+
                             HUMAN / TECHNOLOGY
-                        </span>
+
+                        </div>
 
                     </article>
 
                     <article class="frontier-card reveal">
 
-                        <span class="card-number">04</span>
+                        <div class="card-top">
 
-                        <div class="card-icon">
+                            <span>SECTOR 04</span>
+
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                        </div>
+
+                        <div class="frontier-graphic">
+
+                            <div class="graphic-ring"></div>
+
+                            <div class="graphic-ring inner"></div>
+
                             <i class="fa-solid fa-earth-asia"></i>
+
                         </div>
 
                         <h3>Sustainable Healthcare</h3>
 
                         <p>
-                            Engineer accessible, sustainable
-                            healthcare solutions for communities
-                            and future generations.
+
+                            Environmentally conscious,
+                            affordable and accessible
+                            healthcare innovations.
+
                         </p>
 
-                        <span class="card-tag">
+                        <div class="card-bottom">
+
                             HEALTH / ENVIRONMENT
-                        </span>
+
+                        </div>
 
                     </article>
 
                 </div>
 
                 <p class="section-note">
-                    Suggested innovation areas. Official competition
-                    categories will be announced by the organizing committee.
+
+                    Suggested innovation areas.
+                    Official categories will be announced
+                    by the organizing committee.
+
                 </p>
 
             </div>
 
         </section>
 
-        <!-- ================================= -->
-        <!-- TIMELINE SECTION -->
-        <!-- ================================= -->
+        <!-- =========================================
+             04 - TIMELINE / MISSION PROTOCOL
+        ========================================== -->
 
-        <section class="section" id="timeline">
+        <section class="section timeline-section"
+                 id="timeline">
 
-            <div class="container">
+            <div class="section-background timeline-background"></div>
+
+            <div class="timeline-decoration"
+                 aria-hidden="true">
+
+                <svg viewBox="0 0 500 500">
+
+                    <circle cx="250" cy="250" r="210"/>
+                    <circle cx="250" cy="250" r="170"/>
+                    <circle cx="250" cy="250" r="120"/>
+                    <circle cx="250" cy="250" r="70"/>
+
+                    <path d="M250 0 V500 M0 250 H500
+                             M73 73 L427 427
+                             M73 427 L427 73"/>
+
+                    <circle class="map-point"
+                            cx="250" cy="80" r="6"/>
+
+                    <circle class="map-point"
+                            cx="420" cy="250" r="6"/>
+
+                    <circle class="map-point"
+                            cx="165" cy="335" r="6"/>
+
+                </svg>
+
+            </div>
+
+            <div class="container section-content">
 
                 <div class="section-heading reveal">
 
-                    <span class="section-index">
+                    <div class="section-label">
+
+                        <span></span>
+
                         03 / MISSION PROTOCOL
-                    </span>
+
+                    </div>
 
                     <h2 class="section-title">
+
                         The Journey <span>Awaits.</span>
+
                     </h2>
 
                     <p>
-                        Six stages. One mission.
-                        The future begins with your idea.
+
+                        Every great discovery begins with
+                        a single step into the unknown.
+
                     </p>
 
                 </div>
 
-                <div class="timeline" id="timeline-items">
+                <div id="timeline-items"
+                     class="timeline">
 
-                    <!-- Generated using JavaScript -->
+                    <!-- Generated by JavaScript -->
 
                 </div>
 
@@ -494,29 +819,60 @@
 
         </section>
 
-        <!-- ================================= -->
-        <!-- REGISTRATION SECTION -->
-        <!-- ================================= -->
+        <!-- =========================================
+             05 - REGISTRATION / THE GATEWAY
+        ========================================== -->
 
-        <section class="registration-section" id="register">
+        <section class="registration-section"
+                 id="register">
 
-            <div class="registration-grid"></div>
+            <div class="section-background portal-background"></div>
+
+            <div class="portal-graphic"
+                 aria-hidden="true">
+
+                <div class="portal-glow"></div>
+
+                <div class="portal-ring portal-ring-one"></div>
+
+                <div class="portal-ring portal-ring-two"></div>
+
+                <div class="portal-ring portal-ring-three"></div>
+
+                <div class="portal-ring portal-ring-four"></div>
+
+                <div class="portal-ring portal-ring-five"></div>
+
+                <div class="portal-core"></div>
+
+                <div class="portal-crosshair"></div>
+
+            </div>
 
             <div class="container registration-content reveal">
 
-                <span class="section-index">
+                <div class="section-label">
+
+                    <span></span>
+
                     04 / MISSION ACCESS
-                </span>
+
+                </div>
 
                 <h2>
-                    The Future
-                    <span>Needs You.</span>
+
+                    Enter the
+
+                    <span>Next Evolution.</span>
+
                 </h2>
 
                 <p>
+
                     The next breakthrough in healthcare
                     could begin with your idea.
-                    Are you ready to challenge the unknown?
+                    Are you ready to enter the frontier?
+
                 </p>
 
                 <div class="countdown" id="countdown">
@@ -543,53 +899,75 @@
 
                 </div>
 
-                <p id="registration-status"
-                   class="registration-status">
+                <p class="registration-status"
+                   id="registration-status">
 
-                    Registration details coming soon.
+                    Awaiting official mission launch.
 
                 </p>
 
                 <a href="#register"
-                   id="registration-link"
-                   class="btn btn-primary btn-light">
+                   class="btn btn-primary registration-btn"
+                   id="registration-link">
 
                     Registration Coming Soon
+
                     <i class="fa-solid fa-arrow-right"></i>
 
                 </a>
 
+                <div class="portal-access-label">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    GENESIS ACCESS PROTOCOL
+
+                </div>
+
             </div>
 
         </section>
 
-        <!-- ================================= -->
-        <!-- COMMITTEE SECTION -->
-        <!-- ================================= -->
+        <!-- =========================================
+             06 - COMMITTEE / THE CREW
+        ========================================== -->
 
-        <section class="section" id="committee">
+        <section class="section committee-section"
+                 id="committee">
 
-            <div class="container">
+            <div class="section-grid"></div>
+
+            <div class="container section-content">
 
                 <div class="section-heading reveal">
 
-                    <span class="section-index">
+                    <div class="section-label">
+
+                        <span></span>
+
                         05 / THE CREW
-                    </span>
+
+                    </div>
 
                     <h2 class="section-title">
+
                         Meet the <span>Mission Crew.</span>
+
                     </h2>
 
                     <p>
-                        The minds behind Brainstorm 2027.
+
+                        The innovators and organizers behind
+                        Brainstorm 2027.
+
                     </p>
 
                 </div>
 
-                <div class="committee-grid" id="committee-items">
+                <div class="committee-grid"
+                     id="committee-items">
 
-                    <!-- Generated using JavaScript -->
+                    <!-- Generated by JavaScript -->
 
                 </div>
 
@@ -597,26 +975,38 @@
 
         </section>
 
-        <!-- ================================= -->
-        <!-- PREVIOUS WINNERS -->
-        <!-- ================================= -->
+        <!-- =========================================
+             07 - PREVIOUS WINNERS
+        ========================================== -->
 
-        <section class="section soft-section" id="legacy">
+        <section class="section legacy-section"
+                 id="legacy">
 
-            <div class="container">
+            <div class="archive-grid"></div>
+
+            <div class="container section-content">
 
                 <div class="section-heading reveal">
 
-                    <span class="section-index">
+                    <div class="section-label">
+
+                        <span></span>
+
                         06 / THE LEGACY
-                    </span>
+
+                    </div>
 
                     <h2 class="section-title">
-                        Those Who <span>Changed Tomorrow.</span>
+
+                        The Archives of <span>Excellence.</span>
+
                     </h2>
 
                     <p>
-                        Celebrating the innovators of previous missions.
+
+                        Celebrating the minds that challenged
+                        the boundaries of innovation.
+
                     </p>
 
                 </div>
@@ -627,21 +1017,26 @@
 
                         <div class="winner-image winner-image-1">
 
+                            <div class="winner-ring"></div>
+
                             <i class="fa-solid fa-trophy"></i>
 
-                            <span class="winner-position">
-                                01
+                            <span class="archive-number">
+
+                                ARCHIVE 001
+
                             </span>
+
+                            <span class="winner-position">01</span>
 
                         </div>
 
-                        <div class="winner-info">
+                        <div class="winner-details">
 
-                            <span class="card-tag">
-                                BRAINSTORM 2026
-                            </span>
+                            <span>BRAINSTORM 2026</span>
 
                             <h3>Champions</h3>
+
                             <p>Team details coming soon.</p>
 
                         </div>
@@ -652,21 +1047,26 @@
 
                         <div class="winner-image winner-image-2">
 
+                            <div class="winner-ring"></div>
+
                             <i class="fa-solid fa-medal"></i>
 
-                            <span class="winner-position">
-                                02
+                            <span class="archive-number">
+
+                                ARCHIVE 002
+
                             </span>
+
+                            <span class="winner-position">02</span>
 
                         </div>
 
-                        <div class="winner-info">
+                        <div class="winner-details">
 
-                            <span class="card-tag">
-                                BRAINSTORM 2026
-                            </span>
+                            <span>BRAINSTORM 2026</span>
 
                             <h3>Runners-up</h3>
+
                             <p>Team details coming soon.</p>
 
                         </div>
@@ -677,21 +1077,26 @@
 
                         <div class="winner-image winner-image-3">
 
+                            <div class="winner-ring"></div>
+
                             <i class="fa-solid fa-award"></i>
 
-                            <span class="winner-position">
-                                03
+                            <span class="archive-number">
+
+                                ARCHIVE 003
+
                             </span>
+
+                            <span class="winner-position">03</span>
 
                         </div>
 
-                        <div class="winner-info">
+                        <div class="winner-details">
 
-                            <span class="card-tag">
-                                BRAINSTORM 2026
-                            </span>
+                            <span>BRAINSTORM 2026</span>
 
                             <h3>Second Runners-up</h3>
+
                             <p>Team details coming soon.</p>
 
                         </div>
@@ -704,52 +1109,76 @@
 
         </section>
 
-        <!-- ================================= -->
-        <!-- SPONSORS -->
-        <!-- ================================= -->
+        <!-- =========================================
+             08 - SPONSORS
+        ========================================== -->
 
-        <section class="section" id="partners">
+        <section class="section partners-section"
+                 id="partners">
 
-            <div class="container">
+            <div class="partner-orbit"
+                 aria-hidden="true"></div>
+
+            <div class="container section-content">
 
                 <div class="section-heading reveal">
 
-                    <span class="section-index">
+                    <div class="section-label">
+
+                        <span></span>
+
                         07 / MISSION PARTNERS
-                    </span>
+
+                    </div>
 
                     <h2 class="section-title">
+
                         Powered by <span>Possibility.</span>
+
                     </h2>
 
                     <p>
+
                         Together, we engineer a healthier future.
+
                     </p>
 
                 </div>
 
-                <div class="sponsor-grid reveal">
+                <div class="sponsor-grid">
 
-                    <div class="sponsor-card">
+                    <div class="sponsor-card reveal">
 
-                        <i class="fa-regular fa-building"></i>
-                        <span>PLATINUM PARTNER</span>
+                        <div class="sponsor-icon">
+                            <i class="fa-regular fa-building"></i>
+                        </div>
+
+                        <h3>Platinum Partner</h3>
+
                         <p>To be announced</p>
 
                     </div>
 
-                    <div class="sponsor-card">
+                    <div class="sponsor-card reveal">
 
-                        <i class="fa-regular fa-building"></i>
-                        <span>GOLD PARTNER</span>
+                        <div class="sponsor-icon">
+                            <i class="fa-regular fa-building"></i>
+                        </div>
+
+                        <h3>Gold Partner</h3>
+
                         <p>To be announced</p>
 
                     </div>
 
-                    <div class="sponsor-card">
+                    <div class="sponsor-card reveal">
 
-                        <i class="fa-regular fa-building"></i>
-                        <span>SILVER PARTNER</span>
+                        <div class="sponsor-icon">
+                            <i class="fa-regular fa-building"></i>
+                        </div>
+
+                        <h3>Silver Partner</h3>
+
                         <p>To be announced</p>
 
                     </div>
@@ -760,23 +1189,68 @@
 
         </section>
 
-        <!-- ================================= -->
-        <!-- FAQ -->
-        <!-- ================================= -->
+        <!-- =========================================
+             09 - FAQ / MISSION BRIEFING
+        ========================================== -->
 
-        <section class="section soft-section" id="faq">
+        <section class="section faq-section"
+                 id="faq">
 
-            <div class="container faq-container">
+            <div class="container faq-layout">
 
-                <div class="section-heading reveal">
+                <div class="faq-intro reveal">
 
-                    <span class="section-index">
+                    <div class="section-label">
+
+                        <span></span>
+
                         08 / MISSION BRIEFING
-                    </span>
+
+                    </div>
 
                     <h2 class="section-title">
-                        Questions <span>& Answers.</span>
+
+                        Access the <span>Knowledge Base.</span>
+
                     </h2>
+
+                    <p>
+
+                        Everything you need to know before
+                        beginning your mission.
+
+                    </p>
+
+                    <div class="faq-terminal"
+                         aria-hidden="true">
+
+                        <div class="terminal-header">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                            <small>GENESIS_TERMINAL</small>
+
+                        </div>
+
+                        <div class="terminal-body">
+
+                            <p>&gt; Initializing database...</p>
+
+                            <p>&gt; Loading mission details...</p>
+
+                            <p>&gt; Connection established.</p>
+
+                            <p class="terminal-active">
+
+                                &gt; Awaiting your query<span class="cursor">_</span>
+
+                            </p>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
@@ -785,14 +1259,20 @@
                     <details class="faq-item">
 
                         <summary>
+
                             What is Brainstorm 2027?
+
                             <i class="fa-solid fa-plus"></i>
+
                         </summary>
 
                         <p>
-                            Brainstorm is an innovation competition
-                            focusing on biomedical engineering and
-                            solutions to real-world healthcare challenges.
+
+                            Brainstorm is an innovation
+                            competition focused on biomedical
+                            engineering and real-world
+                            healthcare solutions.
+
                         </p>
 
                     </details>
@@ -800,13 +1280,19 @@
                     <details class="faq-item">
 
                         <summary>
+
                             Who can participate?
+
                             <i class="fa-solid fa-plus"></i>
+
                         </summary>
 
                         <p>
-                            Official eligibility requirements will
-                            be published in the competition guidelines.
+
+                            Official eligibility requirements
+                            will be published in the competition
+                            guidelines.
+
                         </p>
 
                     </details>
@@ -814,30 +1300,19 @@
                     <details class="faq-item">
 
                         <summary>
-                            Can we develop a software solution?
-                            <i class="fa-solid fa-plus"></i>
-                        </summary>
 
-                        <p>
-                            Both hardware and software solutions
-                            were accepted in the previous edition.
-                            Please refer to the official 2027 guidelines
-                            once they are released.
-                        </p>
-
-                    </details>
-
-                    <details class="faq-item">
-
-                        <summary>
                             How can I register?
+
                             <i class="fa-solid fa-plus"></i>
+
                         </summary>
 
                         <p>
-                            The official registration link will be
-                            available on this website once
-                            registration opens.
+
+                            The official registration link will
+                            be available in the Mission Access
+                            section when registration opens.
+
                         </p>
 
                     </details>
@@ -845,14 +1320,39 @@
                     <details class="faq-item">
 
                         <summary>
-                            Where can I find the proposal guidelines?
+
+                            Can we submit software projects?
+
                             <i class="fa-solid fa-plus"></i>
+
                         </summary>
 
                         <p>
-                            The proposal guidelines and sample
-                            documents will be available in
-                            the About section.
+
+                            Please refer to the official
+                            competition guidelines for
+                            permitted project types.
+
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+
+                            Where can I find the proposal format?
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </summary>
+
+                        <p>
+
+                            The guidelines and sample proposal
+                            will be available in the About
+                            section once officially released.
+
                         </p>
 
                     </details>
@@ -865,11 +1365,13 @@
 
     </main>
 
-    <!-- ================================= -->
-    <!-- FOOTER -->
-    <!-- ================================= -->
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
 
     <footer class="footer">
+
+        <div class="footer-glow"></div>
 
         <div class="container footer-grid">
 
@@ -877,7 +1379,7 @@
 
                 <a href="#home" class="brand">
 
-                    <div class="brand-symbol">
+                    <div class="brand-icon">
                         <i class="fa-solid fa-dna"></i>
                     </div>
 
@@ -889,10 +1391,20 @@
                 </a>
 
                 <p>
-                    IEEE Engineering in Medicine and Biology Society
-                    Student Branch Chapter,
+
+                    IEEE Engineering in Medicine and Biology
+                    Society Student Branch Chapter,
                     University of Moratuwa, Sri Lanka.
+
                 </p>
+
+                <div class="footer-status">
+
+                    <span class="status-dot"></span>
+
+                    GENESIS SYSTEM ONLINE
+
+                </div>
 
             </div>
 
@@ -900,9 +1412,12 @@
 
                 <h3>Explore</h3>
 
-                <a href="#about">About Us</a>
+                <a href="#about">About</a>
+
+                <a href="#frontier">Frontier</a>
+
                 <a href="#timeline">Timeline</a>
-                <a href="#committee">Committee</a>
+
                 <a href="#register">Registration</a>
 
             </div>
@@ -911,23 +1426,29 @@
 
                 <h3>Resources</h3>
 
-                <a href="#about">Guidelines</a>
+                <a href="#committee">Committee</a>
+
                 <a href="#legacy">Previous Winners</a>
+
                 <a href="#partners">Partners</a>
+
                 <a href="#faq">FAQs</a>
 
             </div>
 
             <div class="footer-contact">
 
-                <h3>Connect With Us</h3>
+                <h3>Connect</h3>
 
                 <p>
-                    Follow the official IEEE EMBS UoM channels
-                    for mission updates.
+
+                    Follow the official IEEE EMBS UoM
+                    channels for mission updates.
+
                 </p>
 
-                <div class="social-links" id="social-links"></div>
+                <div class="social-links"
+                     id="social-links"></div>
 
             </div>
 
@@ -936,20 +1457,24 @@
         <div class="container footer-bottom">
 
             <p>
+
                 &copy; 2027 Brainstorm.
                 IEEE EMBS SBC University of Moratuwa.
+
             </p>
 
             <span>
-                ENGINEERED FOR THE FUTURE
+
+                DISCOVER / ENGINEER / EVOLVE
+
             </span>
 
         </div>
 
     </footer>
 
-    <button id="back-to-top"
-            class="back-to-top"
+    <button class="back-to-top"
+            id="back-to-top"
             aria-label="Back to top">
 
         <i class="fa-solid fa-arrow-up"></i>
@@ -957,5 +1482,4 @@
     </button>
 
 </body>
-
 </html>
