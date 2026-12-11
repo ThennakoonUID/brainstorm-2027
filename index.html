@@ -33,22 +33,55 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Existing CSS file -->
+    <!-- Existing CSS and JavaScript -->
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Existing JavaScript file -->
-
     <script src="script.js" defer></script>
 
-
-    <!-- ======================================
-         NEW HERO LOGO STYLES
-
-         No need to modify style.css.
-    ======================================= -->
+    <!-- =====================================
+         UPDATED LOGO AND FOOTER STYLES
+    ====================================== -->
 
     <style>
+
+        /* Navigation logo */
+
+        .navbar .brand {
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+        .embs-navbar-logo {
+
+            display: block;
+
+            width: 285px;
+
+            max-width: 100%;
+
+            height: auto;
+
+            max-height: 65px;
+
+            object-fit: contain;
+
+            transition: filter 0.3s ease;
+
+        }
+
+        .embs-navbar-logo:hover {
+
+            filter: brightness(1.15);
+
+        }
+
+        /* Main Brainstorm hero logo */
 
         .hero-title {
 
@@ -110,9 +143,7 @@
 
                 opacity: 0;
 
-                transform:
-                    translateY(15px)
-                    scale(0.96);
+                transform: translateY(15px) scale(0.96);
 
             }
 
@@ -120,15 +151,347 @@
 
                 opacity: 1;
 
-                transform:
-                    translateY(0)
-                    scale(1);
+                transform: translateY(0) scale(1);
 
             }
 
         }
 
-        /* Tablet */
+        /* Updated footer */
+
+        .footer {
+
+            background:
+                radial-gradient(
+                    ellipse at 10% 0%,
+                    rgba(35, 78, 115, 0.22),
+                    transparent 60%
+                ),
+                #060f1e;
+
+            border-top: 1px solid
+                rgba(128, 216, 244, 0.15);
+
+            padding-top: 65px;
+
+        }
+
+        .footer-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 0.85fr 0.85fr 1.3fr;
+
+            align-items: start;
+
+            gap: 35px;
+
+        }
+
+        .footer-logo-link {
+
+            display: inline-block;
+
+            max-width: 100%;
+
+        }
+
+        .embs-footer-logo {
+
+            display: block;
+
+            width: 370px;
+
+            max-width: 100%;
+
+            height: auto;
+
+            object-fit: contain;
+
+            margin-bottom: 20px;
+
+        }
+
+        .footer-brand .organization-name {
+
+            color: #b4cadd;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            line-height: 1.85;
+
+            margin-top: 8px;
+
+        }
+
+        .footer-brand .organization-location {
+
+            color: #7898b2;
+
+            font-size: 12px;
+
+            margin-top: 10px;
+
+        }
+
+        .footer h3 {
+
+            position: relative;
+
+            color: #eaf5ff;
+
+            margin-bottom: 22px;
+
+            padding-bottom: 10px;
+
+        }
+
+        .footer h3::after {
+
+            content: "";
+
+            position: absolute;
+
+            bottom: 0;
+
+            left: 0;
+
+            width: 30px;
+
+            height: 1px;
+
+            background: #80d8f4;
+
+            box-shadow: 0 0 8px
+                rgba(128, 216, 244, 0.5);
+
+        }
+
+        /* Social media contacts */
+
+        .footer-social-links {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            margin-top: 20px;
+
+        }
+
+        .social-contact {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #91abc2;
+
+            font-size: 13px;
+
+            transition: 0.3s ease;
+
+        }
+
+        .social-contact-icon {
+
+            display: grid;
+
+            place-items: center;
+
+            width: 38px;
+
+            height: 38px;
+
+            flex-shrink: 0;
+
+            border: 1px solid
+                rgba(128, 216, 244, 0.25);
+
+            border-radius: 5px;
+
+            color: #80d8f4;
+
+            background: rgba(25, 55, 81, 0.55);
+
+            transition: 0.3s ease;
+
+        }
+
+        .social-contact-icon i {
+
+            font-size: 17px;
+
+        }
+
+        .social-contact:hover {
+
+            color: #eaf5ff;
+
+        }
+
+        .social-contact:hover .social-contact-icon {
+
+            transform: translateY(-3px);
+
+            border-color: #80d8f4;
+
+            box-shadow: 0 0 18px
+                rgba(128, 216, 244, 0.2);
+
+        }
+
+        .social-contact.facebook:hover
+        .social-contact-icon {
+
+            background: #1877f2;
+
+            color: white;
+
+            border-color: #1877f2;
+
+        }
+
+        .social-contact.instagram:hover
+        .social-contact-icon {
+
+            background: linear-gradient(
+                135deg,
+                #833ab4,
+                #e1306c,
+                #f77737
+            );
+
+            color: white;
+
+            border-color: transparent;
+
+        }
+
+        .social-contact.linkedin:hover
+        .social-contact-icon {
+
+            background: #0a66c2;
+
+            color: white;
+
+            border-color: #0a66c2;
+
+        }
+
+        .social-contact-text {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 2px;
+
+            min-width: 0;
+
+        }
+
+        .social-contact-text strong {
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            color: #dcebf7;
+
+        }
+
+        .social-contact-text small {
+
+            font-size: 10px;
+
+            color: #7898b2;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .footer-status {
+
+            margin-top: 22px;
+
+        }
+
+        /* Tablet navigation */
+
+        @media (max-width: 1150px) {
+
+            .embs-navbar-logo {
+
+                width: 220px;
+
+            }
+
+        }
+
+        @media (max-width: 1000px) {
+
+            .navbar .menu-toggle {
+
+                display: block;
+
+            }
+
+            .navbar .nav-links {
+
+                display: none;
+
+                position: absolute;
+
+                top: 80px;
+
+                left: 0;
+
+                right: 0;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                padding: 22px;
+
+                background: #081424fa;
+
+                border-bottom: 1px solid
+                    rgba(128, 216, 244, 0.2);
+
+                gap: 5px;
+
+            }
+
+            .navbar .nav-links.open {
+
+                display: flex;
+
+            }
+
+            .navbar .nav-links > a {
+
+                padding: 10px 15px;
+
+                font-size: 14px;
+
+            }
+
+            .navbar .nav-links > a::after {
+
+                display: none;
+
+            }
+
+        }
 
         @media (max-width: 900px) {
 
@@ -146,15 +509,79 @@
 
             }
 
+            .footer-grid {
+
+                grid-template-columns: repeat(2, 1fr);
+
+                gap: 40px;
+
+            }
+
+            .footer-brand {
+
+                grid-column: 1 / -1;
+
+            }
+
         }
 
-        /* Mobile */
+        /* Mobile responsive styles */
 
         @media (max-width: 600px) {
+
+            .embs-navbar-logo {
+
+                width: 200px;
+
+                max-height: 48px;
+
+            }
+
+            .navbar .nav-links {
+
+                top: 70px;
+
+            }
 
             .hero-logo {
 
                 width: min(85%, 280px);
+
+            }
+
+            .embs-footer-logo {
+
+                width: min(100%, 330px);
+
+            }
+
+            .footer-grid {
+
+                grid-template-columns: repeat(2, 1fr);
+
+                gap: 30px;
+
+            }
+
+            .footer-brand,
+
+            .footer-contact {
+
+                grid-column: 1 / -1;
+
+            }
+
+            .footer-brand .organization-name {
+
+                font-size: 13px;
+
+            }
+
+            .footer-bottom {
+
+                flex-direction: column;
+
+                text-align: center;
 
             }
 
@@ -178,9 +605,9 @@
 
 <body>
 
-    <!-- ======================================
+    <!-- =====================================
          CINEMATIC INTRO
-    ======================================= -->
+    ====================================== -->
 
     <div class="loader"
          id="loader"
@@ -208,15 +635,12 @@
 
     </div>
 
-
-    <!-- SCROLL PROGRESS -->
-
     <div id="scroll-progress"></div>
 
-
-    <!-- ======================================
+    <!-- =====================================
          NAVIGATION
-    ======================================= -->
+         UPDATED IEEE EMBS LOGO
+    ====================================== -->
 
     <header class="navbar" id="navbar">
 
@@ -224,19 +648,12 @@
 
             <a href="#home" class="brand">
 
-                <div class="brand-icon">
-
-                    <i class="fa-solid fa-dna"></i>
-
-                </div>
-
-                <div class="brand-text">
-
-                    BRAINSTORM
-
-                    <span>2 0 2 7</span>
-
-                </div>
+                <img
+                    src="assets/logos/embs-navbar.png"
+                    alt="IEEE EMBS University of Moratuwa Student Branch Chapter"
+                    class="embs-navbar-logo"
+                    fetchpriority="high"
+                >
 
             </a>
 
@@ -251,36 +668,21 @@
 
             <nav class="nav-links" id="nav-links">
 
-                <a href="#home" class="active">
-                    Home
-                </a>
+                <a href="#home" class="active">Home</a>
 
-                <a href="#about">
-                    About
-                </a>
+                <a href="#about">About</a>
 
-                <a href="#frontier">
-                    Frontier
-                </a>
+                <a href="#frontier">Frontier</a>
 
-                <a href="#timeline">
-                    Timeline
-                </a>
+                <a href="#timeline">Timeline</a>
 
-                <a href="#committee">
-                    Crew
-                </a>
+                <a href="#committee">Crew</a>
 
-                <a href="#legacy">
-                    Legacy
-                </a>
+                <a href="#legacy">Legacy</a>
 
-                <a href="#partners">
-                    Partners
-                </a>
+                <a href="#partners">Partners</a>
 
-                <a href="#register"
-                   class="nav-register">
+                <a href="#register" class="nav-register">
 
                     Register
 
@@ -293,7 +695,6 @@
         </div>
 
     </header>
-
 
     <main>
 
@@ -313,7 +714,6 @@
             <div class="hero-overlay"></div>
 
             <div class="hero-grid"></div>
-
 
             <!-- Alien mountain landscape -->
 
@@ -360,7 +760,6 @@
 
             </svg>
 
-
             <div class="container hero-container">
 
                 <div class="hero-content">
@@ -379,12 +778,7 @@
 
                     </p>
 
-
-                    <!-- =========================
-                         NEW BRAINSTORM 2027 LOGO
-
-                         Replaces original text.
-                    ========================== -->
+                    <!-- Existing Brainstorm 2027 logo -->
 
                     <h1 class="hero-title">
 
@@ -396,7 +790,6 @@
                         >
 
                     </h1>
-
 
                     <div class="hero-divider"></div>
 
@@ -449,8 +842,7 @@
 
                 </div>
 
-
-                <!-- Animated planet -->
+                <!-- Animated Planet -->
 
                 <div class="hero-visual"
                      aria-hidden="true">
@@ -536,8 +928,7 @@
 
             </div>
 
-            <a href="#about"
-               class="scroll-indicator">
+            <a href="#about" class="scroll-indicator">
 
                 <span>DESCEND INTO THE UNKNOWN</span>
 
@@ -546,7 +937,6 @@
             </a>
 
         </section>
-
 
         <!-- =====================================
              MISSION STRIP
@@ -583,7 +973,6 @@
             </div>
 
         </section>
-
 
         <!-- =====================================
              02 - ABOUT / THE ORIGIN
@@ -736,7 +1125,6 @@
 
         </section>
 
-
         <!-- =====================================
              03 - INNOVATION FRONTIER
         ====================================== -->
@@ -780,7 +1168,6 @@
 
                 <div class="frontier-grid">
 
-
                     <!-- Category 01 -->
 
                     <article class="frontier-card reveal">
@@ -820,7 +1207,6 @@
                         </div>
 
                     </article>
-
 
                     <!-- Category 02 -->
 
@@ -862,7 +1248,6 @@
 
                     </article>
 
-
                     <!-- Category 03 -->
 
                     <article class="frontier-card reveal">
@@ -902,7 +1287,6 @@
                         </div>
 
                     </article>
-
 
                     <!-- Category 04 -->
 
@@ -957,7 +1341,6 @@
             </div>
 
         </section>
-
 
         <!-- =====================================
              04 - TIMELINE / MISSION PROTOCOL
@@ -1036,7 +1419,6 @@
 
         </section>
 
-
         <!-- =====================================
              05 - REGISTRATION / THE GATEWAY
         ====================================== -->
@@ -1092,9 +1474,6 @@
                     Are you ready to enter the frontier?
 
                 </p>
-
-
-                <!-- Countdown -->
 
                 <div class="countdown" id="countdown">
 
@@ -1161,7 +1540,6 @@
 
         </section>
 
-
         <!-- =====================================
              06 - COMMITTEE / THE CREW
         ====================================== -->
@@ -1209,7 +1587,6 @@
 
         </section>
 
-
         <!-- =====================================
              07 - PREVIOUS WINNERS
         ====================================== -->
@@ -1248,7 +1625,6 @@
 
                 <div class="winner-grid">
 
-
                     <!-- Winner 01 -->
 
                     <article class="winner-card reveal">
@@ -1281,7 +1657,6 @@
 
                     </article>
 
-
                     <!-- Winner 02 -->
 
                     <article class="winner-card reveal">
@@ -1313,7 +1688,6 @@
                         </div>
 
                     </article>
-
 
                     <!-- Winner 03 -->
 
@@ -1352,7 +1726,6 @@
             </div>
 
         </section>
-
 
         <!-- =====================================
              08 - SPONSORS
@@ -1440,7 +1813,6 @@
             </div>
 
         </section>
-
 
         <!-- =====================================
              09 - FAQ / MISSION BRIEFING
@@ -1620,42 +1992,46 @@
 
     </main>
 
-
     <!-- =====================================
-         FOOTER
+         UPDATED FOOTER
+         IEEE LOGOS + SOCIAL MEDIA CONTACTS
     ====================================== -->
 
-    <footer class="footer">
+    <footer class="footer" id="contact">
 
         <div class="footer-glow"></div>
 
         <div class="container footer-grid">
 
+            <!-- Official organization branding -->
+
             <div class="footer-brand">
 
-                <a href="#home" class="brand">
+                <a href="#home"
+                   class="footer-logo-link">
 
-                    <div class="brand-icon">
-
-                        <i class="fa-solid fa-dna"></i>
-
-                    </div>
-
-                    <div class="brand-text">
-
-                        BRAINSTORM
-
-                        <span>2 0 2 7</span>
-
-                    </div>
+                    <img
+                        src="assets/logos/embs-footer.png"
+                        alt="University of Moratuwa IEEE Student Branch and IEEE EMBS"
+                        class="embs-footer-logo"
+                        loading="lazy"
+                    >
 
                 </a>
 
-                <p>
+                <p class="organization-name">
 
-                    IEEE Engineering in Medicine and Biology
-                    Society Student Branch Chapter,
-                    University of Moratuwa, Sri Lanka.
+                    Engineering in Medicine and Biology Society
+
+                    <br>
+
+                    Student Branch Chapter of University of Moratuwa
+
+                </p>
+
+                <p class="organization-location">
+
+                    University of Moratuwa, Sri Lanka
 
                 </p>
 
@@ -1669,9 +2045,13 @@
 
             </div>
 
+            <!-- Explore links -->
+
             <div class="footer-links">
 
                 <h3>Explore</h3>
+
+                <a href="#home">Home</a>
 
                 <a href="#about">About</a>
 
@@ -1682,6 +2062,8 @@
                 <a href="#register">Registration</a>
 
             </div>
+
+            <!-- Resource links -->
 
             <div class="footer-links">
 
@@ -1697,24 +2079,120 @@
 
             </div>
 
+            <!-- Official social media contacts -->
+
             <div class="footer-contact">
 
-                <h3>Connect</h3>
+                <h3>Connect With Us</h3>
 
                 <p>
 
-                    Follow the official IEEE EMBS UoM
-                    channels for mission updates.
+                    Stay connected with IEEE EMBS University
+                    of Moratuwa for the latest updates,
+                    announcements and opportunities.
 
                 </p>
 
-                <div class="social-links"
-                     id="social-links">
+                <div class="footer-social-links">
+
+                    <!-- Facebook -->
+
+                    <a
+                        href="https://www.facebook.com/embsuom"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-contact facebook"
+                        aria-label="IEEE EMBS UoM Facebook"
+                    >
+
+                        <div class="social-contact-icon">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </div>
+
+                        <div class="social-contact-text">
+
+                            <strong>Facebook</strong>
+
+                            <small>embsuom</small>
+
+                        </div>
+
+                    </a>
+
+                    <!-- Instagram -->
+
+                    <a
+                        href="https://www.instagram.com/ieeeembs.uom/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-contact instagram"
+                        aria-label="IEEE EMBS UoM Instagram"
+                    >
+
+                        <div class="social-contact-icon">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </div>
+
+                        <div class="social-contact-text">
+
+                            <strong>Instagram</strong>
+
+                            <small>@ieeeembs.uom</small>
+
+                        </div>
+
+                    </a>
+
+                    <!-- LinkedIn -->
+
+                    <a
+                        href="https://www.linkedin.com/company/ieee-embs-at-uom/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-contact linkedin"
+                        aria-label="IEEE EMBS UoM LinkedIn"
+                    >
+
+                        <div class="social-contact-icon">
+
+                            <i class="fa-brands fa-linkedin-in"></i>
+
+                        </div>
+
+                        <div class="social-contact-text">
+
+                            <strong>LinkedIn</strong>
+
+                            <small>IEEE EMBS at UoM</small>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <!--
+                    Retained for compatibility with the
+                    existing script.js file.
+
+                    Keep CONFIG.socialLinks empty to avoid
+                    displaying a second set of social icons.
+                -->
+
+                <div id="social-links"
+                     class="social-links"
+                     hidden>
                 </div>
 
             </div>
 
         </div>
+
+        <!-- Footer copyright -->
 
         <div class="container footer-bottom">
 
@@ -1722,6 +2200,7 @@
 
                 &copy; 2027 Brainstorm.
                 IEEE EMBS SBC University of Moratuwa.
+                All rights reserved.
 
             </p>
 
@@ -1735,8 +2214,7 @@
 
     </footer>
 
-
-    <!-- BACK TO TOP -->
+    <!-- Back to top -->
 
     <button class="back-to-top"
             id="back-to-top"
