@@ -1,9 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -31,17 +33,158 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+    <!-- Existing CSS file -->
+
     <link rel="stylesheet" href="style.css">
 
+    <!-- Existing JavaScript file -->
+
     <script src="script.js" defer></script>
+
+
+    <!-- ======================================
+         NEW HERO LOGO STYLES
+
+         No need to modify style.css.
+    ======================================= -->
+
+    <style>
+
+        .hero-title {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: flex-start;
+
+            margin: 10px 0 20px;
+
+            line-height: 1;
+
+        }
+
+        .hero-logo {
+
+            display: block;
+
+            width: min(100%, 440px);
+
+            height: auto;
+
+            object-fit: contain;
+
+            filter:
+                drop-shadow(
+                    0 0 12px
+                    rgba(128, 216, 244, 0.25)
+                )
+                drop-shadow(
+                    0 0 35px
+                    rgba(64, 141, 197, 0.15)
+                );
+
+            animation: logoEntrance 1.4s ease both;
+
+            transition: filter 0.4s ease;
+
+        }
+
+        .hero-logo:hover {
+
+            filter:
+                drop-shadow(
+                    0 0 20px
+                    rgba(128, 216, 244, 0.45)
+                )
+                drop-shadow(
+                    0 0 45px
+                    rgba(64, 141, 197, 0.25)
+                );
+
+        }
+
+        @keyframes logoEntrance {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(15px)
+                    scale(0.96);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+            }
+
+        }
+
+        /* Tablet */
+
+        @media (max-width: 900px) {
+
+            .hero-title {
+
+                justify-content: center;
+
+            }
+
+            .hero-logo {
+
+                width: min(85%, 380px);
+
+                margin-inline: auto;
+
+            }
+
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .hero-logo {
+
+                width: min(85%, 280px);
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .hero-logo {
+
+                animation: none;
+
+                transition: none;
+
+            }
+
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-    <!-- CINEMATIC INTRO -->
+    <!-- ======================================
+         CINEMATIC INTRO
+    ======================================= -->
 
-    <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader"
+         id="loader"
+         aria-hidden="true">
 
         <div class="loader-ring"></div>
 
@@ -54,7 +197,9 @@
             <span>2 0 2 7</span>
 
             <div class="loading-track">
+
                 <div class="loading-bar"></div>
+
             </div>
 
             <p>INITIALIZING GENESIS PROTOCOL</p>
@@ -63,11 +208,15 @@
 
     </div>
 
+
     <!-- SCROLL PROGRESS -->
 
     <div id="scroll-progress"></div>
 
-    <!-- NAVIGATION -->
+
+    <!-- ======================================
+         NAVIGATION
+    ======================================= -->
 
     <header class="navbar" id="navbar">
 
@@ -76,12 +225,17 @@
             <a href="#home" class="brand">
 
                 <div class="brand-icon">
+
                     <i class="fa-solid fa-dna"></i>
+
                 </div>
 
                 <div class="brand-text">
+
                     BRAINSTORM
+
                     <span>2 0 2 7</span>
+
                 </div>
 
             </a>
@@ -97,23 +251,41 @@
 
             <nav class="nav-links" id="nav-links">
 
-                <a href="#home" class="active">Home</a>
+                <a href="#home" class="active">
+                    Home
+                </a>
 
-                <a href="#about">About</a>
+                <a href="#about">
+                    About
+                </a>
 
-                <a href="#frontier">Frontier</a>
+                <a href="#frontier">
+                    Frontier
+                </a>
 
-                <a href="#timeline">Timeline</a>
+                <a href="#timeline">
+                    Timeline
+                </a>
 
-                <a href="#committee">Crew</a>
+                <a href="#committee">
+                    Crew
+                </a>
 
-                <a href="#legacy">Legacy</a>
+                <a href="#legacy">
+                    Legacy
+                </a>
 
-                <a href="#partners">Partners</a>
+                <a href="#partners">
+                    Partners
+                </a>
 
-                <a href="#register" class="nav-register">
+                <a href="#register"
+                   class="nav-register">
+
                     Register
+
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
                 </a>
 
             </nav>
@@ -122,11 +294,12 @@
 
     </header>
 
+
     <main>
 
-        <!-- =========================================
+        <!-- =====================================
              01 - HERO / THE AWAKENING
-        ========================================== -->
+        ====================================== -->
 
         <section class="hero" id="home">
 
@@ -134,10 +307,13 @@
 
             <canvas class="star-canvas"
                     id="star-canvas"
-                    aria-hidden="true"></canvas>
+                    aria-hidden="true">
+            </canvas>
 
             <div class="hero-overlay"></div>
+
             <div class="hero-grid"></div>
+
 
             <!-- Alien mountain landscape -->
 
@@ -184,6 +360,7 @@
 
             </svg>
 
+
             <div class="container hero-container">
 
                 <div class="hero-content">
@@ -202,13 +379,24 @@
 
                     </p>
 
+
+                    <!-- =========================
+                         NEW BRAINSTORM 2027 LOGO
+
+                         Replaces original text.
+                    ========================== -->
+
                     <h1 class="hero-title">
 
-                        BRAINSTORM
-
-                        <span class="hero-year">2027</span>
+                        <img
+                            src="assets/logos/brainstorm-2027.png"
+                            alt="Brainstorm 2027"
+                            class="hero-logo"
+                            fetchpriority="high"
+                        >
 
                     </h1>
+
 
                     <div class="hero-divider"></div>
 
@@ -252,16 +440,20 @@
                     <div class="hero-coordinates">
 
                         <span>SECTOR // 07</span>
+
                         <span>MISSION // BS-2027</span>
+
                         <span>STATUS // ACTIVE</span>
 
                     </div>
 
                 </div>
 
+
                 <!-- Animated planet -->
 
-                <div class="hero-visual" aria-hidden="true">
+                <div class="hero-visual"
+                     aria-hidden="true">
 
                     <div class="planet-system">
 
@@ -276,6 +468,7 @@
                         <div class="planet">
 
                             <div class="planet-texture"></div>
+
                             <div class="planet-shadow"></div>
 
                         </div>
@@ -343,7 +536,8 @@
 
             </div>
 
-            <a href="#about" class="scroll-indicator">
+            <a href="#about"
+               class="scroll-indicator">
 
                 <span>DESCEND INTO THE UNKNOWN</span>
 
@@ -353,7 +547,10 @@
 
         </section>
 
-        <!-- MISSION STRIP -->
+
+        <!-- =====================================
+             MISSION STRIP
+        ====================================== -->
 
         <section class="mission-strip">
 
@@ -387,11 +584,13 @@
 
         </section>
 
-        <!-- =========================================
-             02 - ABOUT / THE ORIGIN
-        ========================================== -->
 
-        <section class="section about-section" id="about">
+        <!-- =====================================
+             02 - ABOUT / THE ORIGIN
+        ====================================== -->
+
+        <section class="section about-section"
+                 id="about">
 
             <div class="section-background about-background"></div>
 
@@ -537,9 +736,10 @@
 
         </section>
 
-        <!-- =========================================
+
+        <!-- =====================================
              03 - INNOVATION FRONTIER
-        ========================================== -->
+        ====================================== -->
 
         <section class="section frontier-section"
                  id="frontier">
@@ -548,7 +748,8 @@
 
             <canvas id="network-canvas"
                     class="network-canvas"
-                    aria-hidden="true"></canvas>
+                    aria-hidden="true">
+            </canvas>
 
             <div class="container section-content">
 
@@ -578,6 +779,9 @@
                 </div>
 
                 <div class="frontier-grid">
+
+
+                    <!-- Category 01 -->
 
                     <article class="frontier-card reveal">
 
@@ -617,6 +821,9 @@
 
                     </article>
 
+
+                    <!-- Category 02 -->
+
                     <article class="frontier-card reveal">
 
                         <div class="card-top">
@@ -637,7 +844,7 @@
 
                         </div>
 
-                        <h3>AI & Digital Health</h3>
+                        <h3>AI &amp; Digital Health</h3>
 
                         <p>
 
@@ -654,6 +861,9 @@
                         </div>
 
                     </article>
+
+
+                    <!-- Category 03 -->
 
                     <article class="frontier-card reveal">
 
@@ -692,6 +902,9 @@
                         </div>
 
                     </article>
+
+
+                    <!-- Category 04 -->
 
                     <article class="frontier-card reveal">
 
@@ -745,9 +958,10 @@
 
         </section>
 
-        <!-- =========================================
+
+        <!-- =====================================
              04 - TIMELINE / MISSION PROTOCOL
-        ========================================== -->
+        ====================================== -->
 
         <section class="section timeline-section"
                  id="timeline">
@@ -760,8 +974,11 @@
                 <svg viewBox="0 0 500 500">
 
                     <circle cx="250" cy="250" r="210"/>
+
                     <circle cx="250" cy="250" r="170"/>
+
                     <circle cx="250" cy="250" r="120"/>
+
                     <circle cx="250" cy="250" r="70"/>
 
                     <path d="M250 0 V500 M0 250 H500
@@ -819,9 +1036,10 @@
 
         </section>
 
-        <!-- =========================================
+
+        <!-- =====================================
              05 - REGISTRATION / THE GATEWAY
-        ========================================== -->
+        ====================================== -->
 
         <section class="registration-section"
                  id="register">
@@ -875,26 +1093,41 @@
 
                 </p>
 
+
+                <!-- Countdown -->
+
                 <div class="countdown" id="countdown">
 
                     <div class="countdown-item">
+
                         <strong id="days">--</strong>
+
                         <span>DAYS</span>
+
                     </div>
 
                     <div class="countdown-item">
+
                         <strong id="hours">--</strong>
+
                         <span>HOURS</span>
+
                     </div>
 
                     <div class="countdown-item">
+
                         <strong id="minutes">--</strong>
+
                         <span>MINUTES</span>
+
                     </div>
 
                     <div class="countdown-item">
+
                         <strong id="seconds">--</strong>
+
                         <span>SECONDS</span>
+
                     </div>
 
                 </div>
@@ -928,9 +1161,10 @@
 
         </section>
 
-        <!-- =========================================
+
+        <!-- =====================================
              06 - COMMITTEE / THE CREW
-        ========================================== -->
+        ====================================== -->
 
         <section class="section committee-section"
                  id="committee">
@@ -975,9 +1209,10 @@
 
         </section>
 
-        <!-- =========================================
+
+        <!-- =====================================
              07 - PREVIOUS WINNERS
-        ========================================== -->
+        ====================================== -->
 
         <section class="section legacy-section"
                  id="legacy">
@@ -1013,6 +1248,9 @@
 
                 <div class="winner-grid">
 
+
+                    <!-- Winner 01 -->
+
                     <article class="winner-card reveal">
 
                         <div class="winner-image winner-image-1">
@@ -1043,6 +1281,9 @@
 
                     </article>
 
+
+                    <!-- Winner 02 -->
+
                     <article class="winner-card reveal">
 
                         <div class="winner-image winner-image-2">
@@ -1072,6 +1313,9 @@
                         </div>
 
                     </article>
+
+
+                    <!-- Winner 03 -->
 
                     <article class="winner-card reveal">
 
@@ -1109,15 +1353,17 @@
 
         </section>
 
-        <!-- =========================================
+
+        <!-- =====================================
              08 - SPONSORS
-        ========================================== -->
+        ====================================== -->
 
         <section class="section partners-section"
                  id="partners">
 
             <div class="partner-orbit"
-                 aria-hidden="true"></div>
+                 aria-hidden="true">
+            </div>
 
             <div class="container section-content">
 
@@ -1150,7 +1396,9 @@
                     <div class="sponsor-card reveal">
 
                         <div class="sponsor-icon">
+
                             <i class="fa-regular fa-building"></i>
+
                         </div>
 
                         <h3>Platinum Partner</h3>
@@ -1162,7 +1410,9 @@
                     <div class="sponsor-card reveal">
 
                         <div class="sponsor-icon">
+
                             <i class="fa-regular fa-building"></i>
+
                         </div>
 
                         <h3>Gold Partner</h3>
@@ -1174,7 +1424,9 @@
                     <div class="sponsor-card reveal">
 
                         <div class="sponsor-icon">
+
                             <i class="fa-regular fa-building"></i>
+
                         </div>
 
                         <h3>Silver Partner</h3>
@@ -1189,9 +1441,10 @@
 
         </section>
 
-        <!-- =========================================
+
+        <!-- =====================================
              09 - FAQ / MISSION BRIEFING
-        ========================================== -->
+        ====================================== -->
 
         <section class="section faq-section"
                  id="faq">
@@ -1227,7 +1480,9 @@
                         <div class="terminal-header">
 
                             <span></span>
+
                             <span></span>
+
                             <span></span>
 
                             <small>GENESIS_TERMINAL</small>
@@ -1365,9 +1620,10 @@
 
     </main>
 
-    <!-- =========================================
+
+    <!-- =====================================
          FOOTER
-    ========================================== -->
+    ====================================== -->
 
     <footer class="footer">
 
@@ -1380,12 +1636,17 @@
                 <a href="#home" class="brand">
 
                     <div class="brand-icon">
+
                         <i class="fa-solid fa-dna"></i>
+
                     </div>
 
                     <div class="brand-text">
+
                         BRAINSTORM
+
                         <span>2 0 2 7</span>
+
                     </div>
 
                 </a>
@@ -1448,7 +1709,8 @@
                 </p>
 
                 <div class="social-links"
-                     id="social-links"></div>
+                     id="social-links">
+                </div>
 
             </div>
 
@@ -1473,6 +1735,9 @@
 
     </footer>
 
+
+    <!-- BACK TO TOP -->
+
     <button class="back-to-top"
             id="back-to-top"
             aria-label="Back to top">
@@ -1482,4 +1747,5 @@
     </button>
 
 </body>
+
 </html>
