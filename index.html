@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
 
@@ -15,6 +15,19 @@
           content="Brainstorm 2027 - Biomedical engineering innovation competition organized by IEEE EMBS University of Moratuwa.">
 
     <title>Brainstorm 2027 | Beyond the Origin</title>
+
+    <!-- Load saved theme before displaying website -->
+
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("brainstorm-theme");
+
+            document.documentElement.dataset.theme =
+                savedTheme === "light" ? "light" : "dark";
+        } catch (error) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
 
     <!-- Google Fonts -->
 
@@ -33,573 +46,30 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Existing CSS and JavaScript -->
+    <!-- Main website stylesheet -->
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- Dark and light theme stylesheet -->
+
+    <link rel="stylesheet" href="theme.css">
+
+    <!-- New realistic DNA scanner stylesheet -->
+
+    <link rel="stylesheet" href="dna-animation.css">
+
+    <!-- Main website JavaScript -->
+
     <script src="script.js" defer></script>
 
-    <!-- =====================================
-         UPDATED LOGO AND FOOTER STYLES
-    ====================================== -->
+    <!-- Dark and light theme controller -->
 
-    <style>
+    <script src="theme.js" defer></script>
 
-        /* Navigation logo */
+    <!-- New realistic 3D DNA animation -->
 
-        .navbar .brand {
+    <script src="dna-animation.js" defer></script>
 
-            flex-shrink: 0;
-
-            display: flex;
-
-            align-items: center;
-
-        }
-
-        .embs-navbar-logo {
-
-            display: block;
-
-            width: 285px;
-
-            max-width: 100%;
-
-            height: auto;
-
-            max-height: 65px;
-
-            object-fit: contain;
-
-            transition: filter 0.3s ease;
-
-        }
-
-        .embs-navbar-logo:hover {
-
-            filter: brightness(1.15);
-
-        }
-
-        /* Main Brainstorm hero logo */
-
-        .hero-title {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: flex-start;
-
-            margin: 10px 0 20px;
-
-            line-height: 1;
-
-        }
-
-        .hero-logo {
-
-            display: block;
-
-            width: min(100%, 440px);
-
-            height: auto;
-
-            object-fit: contain;
-
-            filter:
-                drop-shadow(
-                    0 0 12px
-                    rgba(128, 216, 244, 0.25)
-                )
-                drop-shadow(
-                    0 0 35px
-                    rgba(64, 141, 197, 0.15)
-                );
-
-            animation: logoEntrance 1.4s ease both;
-
-            transition: filter 0.4s ease;
-
-        }
-
-        .hero-logo:hover {
-
-            filter:
-                drop-shadow(
-                    0 0 20px
-                    rgba(128, 216, 244, 0.45)
-                )
-                drop-shadow(
-                    0 0 45px
-                    rgba(64, 141, 197, 0.25)
-                );
-
-        }
-
-        @keyframes logoEntrance {
-
-            from {
-
-                opacity: 0;
-
-                transform: translateY(15px) scale(0.96);
-
-            }
-
-            to {
-
-                opacity: 1;
-
-                transform: translateY(0) scale(1);
-
-            }
-
-        }
-
-        /* Updated footer */
-
-        .footer {
-
-            background:
-                radial-gradient(
-                    ellipse at 10% 0%,
-                    rgba(35, 78, 115, 0.22),
-                    transparent 60%
-                ),
-                #060f1e;
-
-            border-top: 1px solid
-                rgba(128, 216, 244, 0.15);
-
-            padding-top: 65px;
-
-        }
-
-        .footer-grid {
-
-            display: grid;
-
-            grid-template-columns:
-                2fr 0.85fr 0.85fr 1.3fr;
-
-            align-items: start;
-
-            gap: 35px;
-
-        }
-
-        .footer-logo-link {
-
-            display: inline-block;
-
-            max-width: 100%;
-
-        }
-
-        .embs-footer-logo {
-
-            display: block;
-
-            width: 370px;
-
-            max-width: 100%;
-
-            height: auto;
-
-            object-fit: contain;
-
-            margin-bottom: 20px;
-
-        }
-
-        .footer-brand .organization-name {
-
-            color: #b4cadd;
-
-            font-size: 14px;
-
-            font-weight: 500;
-
-            line-height: 1.85;
-
-            margin-top: 8px;
-
-        }
-
-        .footer-brand .organization-location {
-
-            color: #7898b2;
-
-            font-size: 12px;
-
-            margin-top: 10px;
-
-        }
-
-        .footer h3 {
-
-            position: relative;
-
-            color: #eaf5ff;
-
-            margin-bottom: 22px;
-
-            padding-bottom: 10px;
-
-        }
-
-        .footer h3::after {
-
-            content: "";
-
-            position: absolute;
-
-            bottom: 0;
-
-            left: 0;
-
-            width: 30px;
-
-            height: 1px;
-
-            background: #80d8f4;
-
-            box-shadow: 0 0 8px
-                rgba(128, 216, 244, 0.5);
-
-        }
-
-        /* Social media contacts */
-
-        .footer-social-links {
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 12px;
-
-            margin-top: 20px;
-
-        }
-
-        .social-contact {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-            color: #91abc2;
-
-            font-size: 13px;
-
-            transition: 0.3s ease;
-
-        }
-
-        .social-contact-icon {
-
-            display: grid;
-
-            place-items: center;
-
-            width: 38px;
-
-            height: 38px;
-
-            flex-shrink: 0;
-
-            border: 1px solid
-                rgba(128, 216, 244, 0.25);
-
-            border-radius: 5px;
-
-            color: #80d8f4;
-
-            background: rgba(25, 55, 81, 0.55);
-
-            transition: 0.3s ease;
-
-        }
-
-        .social-contact-icon i {
-
-            font-size: 17px;
-
-        }
-
-        .social-contact:hover {
-
-            color: #eaf5ff;
-
-        }
-
-        .social-contact:hover .social-contact-icon {
-
-            transform: translateY(-3px);
-
-            border-color: #80d8f4;
-
-            box-shadow: 0 0 18px
-                rgba(128, 216, 244, 0.2);
-
-        }
-
-        .social-contact.facebook:hover
-        .social-contact-icon {
-
-            background: #1877f2;
-
-            color: white;
-
-            border-color: #1877f2;
-
-        }
-
-        .social-contact.instagram:hover
-        .social-contact-icon {
-
-            background: linear-gradient(
-                135deg,
-                #833ab4,
-                #e1306c,
-                #f77737
-            );
-
-            color: white;
-
-            border-color: transparent;
-
-        }
-
-        .social-contact.linkedin:hover
-        .social-contact-icon {
-
-            background: #0a66c2;
-
-            color: white;
-
-            border-color: #0a66c2;
-
-        }
-
-        .social-contact-text {
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 2px;
-
-            min-width: 0;
-
-        }
-
-        .social-contact-text strong {
-
-            font-size: 13px;
-
-            font-weight: 500;
-
-            color: #dcebf7;
-
-        }
-
-        .social-contact-text small {
-
-            font-size: 10px;
-
-            color: #7898b2;
-
-            overflow-wrap: anywhere;
-
-        }
-
-        .footer-status {
-
-            margin-top: 22px;
-
-        }
-
-        /* Tablet navigation */
-
-        @media (max-width: 1150px) {
-
-            .embs-navbar-logo {
-
-                width: 220px;
-
-            }
-
-        }
-
-        @media (max-width: 1000px) {
-
-            .navbar .menu-toggle {
-
-                display: block;
-
-            }
-
-            .navbar .nav-links {
-
-                display: none;
-
-                position: absolute;
-
-                top: 80px;
-
-                left: 0;
-
-                right: 0;
-
-                flex-direction: column;
-
-                align-items: stretch;
-
-                padding: 22px;
-
-                background: #081424fa;
-
-                border-bottom: 1px solid
-                    rgba(128, 216, 244, 0.2);
-
-                gap: 5px;
-
-            }
-
-            .navbar .nav-links.open {
-
-                display: flex;
-
-            }
-
-            .navbar .nav-links > a {
-
-                padding: 10px 15px;
-
-                font-size: 14px;
-
-            }
-
-            .navbar .nav-links > a::after {
-
-                display: none;
-
-            }
-
-        }
-
-        @media (max-width: 900px) {
-
-            .hero-title {
-
-                justify-content: center;
-
-            }
-
-            .hero-logo {
-
-                width: min(85%, 380px);
-
-                margin-inline: auto;
-
-            }
-
-            .footer-grid {
-
-                grid-template-columns: repeat(2, 1fr);
-
-                gap: 40px;
-
-            }
-
-            .footer-brand {
-
-                grid-column: 1 / -1;
-
-            }
-
-        }
-
-        /* Mobile responsive styles */
-
-        @media (max-width: 600px) {
-
-            .embs-navbar-logo {
-
-                width: 200px;
-
-                max-height: 48px;
-
-            }
-
-            .navbar .nav-links {
-
-                top: 70px;
-
-            }
-
-            .hero-logo {
-
-                width: min(85%, 280px);
-
-            }
-
-            .embs-footer-logo {
-
-                width: min(100%, 330px);
-
-            }
-
-            .footer-grid {
-
-                grid-template-columns: repeat(2, 1fr);
-
-                gap: 30px;
-
-            }
-
-            .footer-brand,
-
-            .footer-contact {
-
-                grid-column: 1 / -1;
-
-            }
-
-            .footer-brand .organization-name {
-
-                font-size: 13px;
-
-            }
-
-            .footer-bottom {
-
-                flex-direction: column;
-
-                text-align: center;
-
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .hero-logo {
-
-                animation: none;
-
-                transition: none;
-
-            }
-
-        }
-
-    </style>
 
 </head>
 
@@ -609,9 +79,7 @@
          CINEMATIC INTRO
     ====================================== -->
 
-    <div class="loader"
-         id="loader"
-         aria-hidden="true">
+    <div class="loader" id="loader" aria-hidden="true">
 
         <div class="loader-ring"></div>
 
@@ -624,9 +92,7 @@
             <span>2 0 2 7</span>
 
             <div class="loading-track">
-
                 <div class="loading-bar"></div>
-
             </div>
 
             <p>INITIALIZING GENESIS PROTOCOL</p>
@@ -639,7 +105,6 @@
 
     <!-- =====================================
          NAVIGATION
-         UPDATED IEEE EMBS LOGO
     ====================================== -->
 
     <header class="navbar" id="navbar">
@@ -657,29 +122,14 @@
 
             </a>
 
-            <button class="menu-toggle"
-                    id="menu-toggle"
-                    aria-label="Toggle navigation"
-                    aria-expanded="false">
-
-                <i class="fa-solid fa-bars"></i>
-
-            </button>
-
             <nav class="nav-links" id="nav-links">
 
                 <a href="#home" class="active">Home</a>
-
                 <a href="#about">About</a>
-
                 <a href="#frontier">Frontier</a>
-
                 <a href="#timeline">Timeline</a>
-
                 <a href="#committee">Crew</a>
-
                 <a href="#legacy">Legacy</a>
-
                 <a href="#partners">Partners</a>
 
                 <a href="#register" class="nav-register">
@@ -691,6 +141,39 @@
                 </a>
 
             </nav>
+
+            <!-- Theme toggle and mobile menu -->
+
+            <div class="nav-controls">
+
+                <button
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    type="button"
+                    aria-label="Switch to light theme"
+                    title="Switch to light theme"
+                >
+
+                    <i class="fa-solid fa-sun theme-sun"></i>
+
+                    <i class="fa-solid fa-moon theme-moon"></i>
+
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="nav-links"
+                >
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
 
         </div>
 
@@ -706,9 +189,10 @@
 
             <div class="hero-image"></div>
 
-            <canvas class="star-canvas"
-                    id="star-canvas"
-                    aria-hidden="true">
+            <canvas
+                class="star-canvas"
+                id="star-canvas"
+                aria-hidden="true">
             </canvas>
 
             <div class="hero-overlay"></div>
@@ -717,46 +201,64 @@
 
             <!-- Alien mountain landscape -->
 
-            <svg class="hero-landscape"
-                 viewBox="0 0 1440 320"
-                 preserveAspectRatio="none"
-                 aria-hidden="true">
+            <svg
+                class="hero-landscape"
+                viewBox="0 0 1440 320"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
 
                 <defs>
 
-                    <linearGradient id="mountain-gradient"
-                                    x1="0" y1="0"
-                                    x2="0" y2="1">
+                    <linearGradient
+                        id="mountain-gradient"
+                        x1="0" y1="0"
+                        x2="0" y2="1"
+                    >
 
-                        <stop offset="0%"
-                              stop-color="#203e5c"/>
+                        <stop
+                            offset="0%"
+                            stop-color="#203e5c"
+                            class="mountain-stop-one"
+                        />
 
-                        <stop offset="100%"
-                              stop-color="#081424"/>
+                        <stop
+                            offset="100%"
+                            stop-color="#081424"
+                            class="mountain-stop-two"
+                        />
 
                     </linearGradient>
 
                 </defs>
 
-                <path d="M0 180 L90 115 L180 160
-                         L260 80 L350 145 L430 90
-                         L540 180 L660 100 L750 135
-                         L860 60 L960 120 L1080 40
-                         L1180 145 L1300 85 L1440 175
-                         V320 H0 Z"
-                      fill="url(#mountain-gradient)"
-                      opacity=".55"/>
+                <path
+                    d="M0 180 L90 115 L180 160
+                       L260 80 L350 145 L430 90
+                       L540 180 L660 100 L750 135
+                       L860 60 L960 120 L1080 40
+                       L1180 145 L1300 85 L1440 175
+                       V320 H0 Z"
+                    fill="url(#mountain-gradient)"
+                    opacity=".55"
+                />
 
-                <path d="M0 250 L170 185 L320 230
-                         L470 175 L620 240 L760 190
-                         L920 235 L1080 170 L1230 220
-                         L1440 185 V320 H0 Z"
-                      fill="#091728"/>
+                <path
+                    class="mountain-middle"
+                    d="M0 250 L170 185 L320 230
+                       L470 175 L620 240 L760 190
+                       L920 235 L1080 170 L1230 220
+                       L1440 185 V320 H0 Z"
+                    fill="#091728"
+                />
 
-                <path d="M0 270 L200 240 L420 280
-                         L650 230 L870 270 L1090 240
-                         L1440 280 V320 H0 Z"
-                      fill="#081424"/>
+                <path
+                    class="mountain-front"
+                    d="M0 270 L200 240 L420 280
+                       L650 230 L870 270 L1090 240
+                       L1440 280 V320 H0 Z"
+                    fill="#081424"
+                />
 
             </svg>
 
@@ -777,8 +279,6 @@
                         IEEE EMBS UNIVERSITY OF MORATUWA PRESENTS
 
                     </p>
-
-                    <!-- Existing Brainstorm 2027 logo -->
 
                     <h1 class="hero-title">
 
@@ -833,42 +333,32 @@
                     <div class="hero-coordinates">
 
                         <span>SECTOR // 07</span>
-
                         <span>MISSION // BS-2027</span>
-
                         <span>STATUS // ACTIVE</span>
 
                     </div>
 
                 </div>
 
-                <!-- Animated Planet -->
+                <!-- Animated planet -->
 
-                <div class="hero-visual"
-                     aria-hidden="true">
+                <div class="hero-visual" aria-hidden="true">
 
                     <div class="planet-system">
 
                         <div class="planet-halo"></div>
 
                         <div class="planet-orbit orbit-one"></div>
-
                         <div class="planet-orbit orbit-two"></div>
-
                         <div class="planet-orbit orbit-three"></div>
 
                         <div class="planet">
-
                             <div class="planet-texture"></div>
-
                             <div class="planet-shadow"></div>
-
                         </div>
 
                         <div class="planet-moon"></div>
-
                         <div class="planet-ring"></div>
-
                         <div class="planet-crosshair"></div>
 
                         <div class="planet-label planet-label-top">
@@ -889,14 +379,16 @@
 
                             <svg viewBox="0 0 110 30">
 
-                                <path d="M0 15 H20 L28 5
-                                         L36 25 L44 10
-                                         L52 15 H70
-                                         L78 4 L85 25
-                                         L93 15 H110"
-                                      fill="none"
-                                      stroke="#82dcff"
-                                      stroke-width="1.5"/>
+                                <path
+                                    d="M0 15 H20 L28 5
+                                       L36 25 L44 10
+                                       L52 15 H70
+                                       L78 4 L85 25
+                                       L93 15 H110"
+                                    fill="none"
+                                    stroke="#82dcff"
+                                    stroke-width="1.5"
+                                />
 
                             </svg>
 
@@ -978,8 +470,7 @@
              02 - ABOUT / THE ORIGIN
         ====================================== -->
 
-        <section class="section about-section"
-                 id="about">
+        <section class="section about-section" id="about">
 
             <div class="section-background about-background"></div>
 
@@ -987,25 +478,19 @@
 
             <div class="container about-layout">
 
-                <div class="dna-visual reveal"
-                     aria-hidden="true">
+                <div class="dna-visual reveal" aria-hidden="true">
 
                     <div class="visual-frame">
 
                         <div class="frame-corner top-left"></div>
-
                         <div class="frame-corner top-right"></div>
-
                         <div class="frame-corner bottom-left"></div>
-
                         <div class="frame-corner bottom-right"></div>
 
                         <div class="dna-background"></div>
 
                         <div class="dna-orbit dna-orbit-one"></div>
-
                         <div class="dna-orbit dna-orbit-two"></div>
-
                         <div class="dna-orbit dna-orbit-three"></div>
 
                         <canvas id="dna-canvas"></canvas>
@@ -1015,7 +500,6 @@
                         <div class="visual-header">
 
                             <span>GENESIS ARCHIVE</span>
-
                             <span>SPECIMEN 001</span>
 
                         </div>
@@ -1031,9 +515,7 @@
                         <div class="dna-data">
 
                             <span>SEQUENCE ANALYSIS</span>
-
                             <strong>G A T C</strong>
-
                             <span>HUMAN ORIGIN</span>
 
                         </div>
@@ -1097,9 +579,11 @@
 
                     <div class="about-actions">
 
-                        <a id="guidelines-link"
-                           href="#register"
-                           class="btn btn-primary">
+                        <a
+                            id="guidelines-link"
+                            href="#register"
+                            class="btn btn-primary"
+                        >
 
                             <i class="fa-regular fa-file-pdf"></i>
 
@@ -1107,9 +591,11 @@
 
                         </a>
 
-                        <a id="proposal-link"
-                           href="#register"
-                           class="btn btn-outline">
+                        <a
+                            id="proposal-link"
+                            href="#register"
+                            class="btn btn-outline"
+                        >
 
                             Sample Proposal
 
@@ -1129,14 +615,14 @@
              03 - INNOVATION FRONTIER
         ====================================== -->
 
-        <section class="section frontier-section"
-                 id="frontier">
+        <section class="section frontier-section" id="frontier">
 
             <div class="section-background frontier-background"></div>
 
-            <canvas id="network-canvas"
-                    class="network-canvas"
-                    aria-hidden="true">
+            <canvas
+                id="network-canvas"
+                class="network-canvas"
+                aria-hidden="true">
             </canvas>
 
             <div class="container section-content">
@@ -1168,8 +654,6 @@
 
                 <div class="frontier-grid">
 
-                    <!-- Category 01 -->
-
                     <article class="frontier-card reveal">
 
                         <div class="card-top">
@@ -1183,7 +667,6 @@
                         <div class="frontier-graphic">
 
                             <div class="graphic-ring"></div>
-
                             <div class="graphic-ring inner"></div>
 
                             <i class="fa-solid fa-microchip"></i>
@@ -1208,8 +691,6 @@
 
                     </article>
 
-                    <!-- Category 02 -->
-
                     <article class="frontier-card reveal">
 
                         <div class="card-top">
@@ -1223,7 +704,6 @@
                         <div class="frontier-graphic">
 
                             <div class="graphic-ring"></div>
-
                             <div class="graphic-ring inner"></div>
 
                             <i class="fa-solid fa-brain"></i>
@@ -1248,8 +728,6 @@
 
                     </article>
 
-                    <!-- Category 03 -->
-
                     <article class="frontier-card reveal">
 
                         <div class="card-top">
@@ -1263,7 +741,6 @@
                         <div class="frontier-graphic">
 
                             <div class="graphic-ring"></div>
-
                             <div class="graphic-ring inner"></div>
 
                             <i class="fa-solid fa-heart-pulse"></i>
@@ -1288,8 +765,6 @@
 
                     </article>
 
-                    <!-- Category 04 -->
-
                     <article class="frontier-card reveal">
 
                         <div class="card-top">
@@ -1303,7 +778,6 @@
                         <div class="frontier-graphic">
 
                             <div class="graphic-ring"></div>
-
                             <div class="graphic-ring inner"></div>
 
                             <i class="fa-solid fa-earth-asia"></i>
@@ -1346,22 +820,17 @@
              04 - TIMELINE / MISSION PROTOCOL
         ====================================== -->
 
-        <section class="section timeline-section"
-                 id="timeline">
+        <section class="section timeline-section" id="timeline">
 
             <div class="section-background timeline-background"></div>
 
-            <div class="timeline-decoration"
-                 aria-hidden="true">
+            <div class="timeline-decoration" aria-hidden="true">
 
                 <svg viewBox="0 0 500 500">
 
                     <circle cx="250" cy="250" r="210"/>
-
                     <circle cx="250" cy="250" r="170"/>
-
                     <circle cx="250" cy="250" r="120"/>
-
                     <circle cx="250" cy="250" r="70"/>
 
                     <path d="M250 0 V500 M0 250 H500
@@ -1408,10 +877,9 @@
 
                 </div>
 
-                <div id="timeline-items"
-                     class="timeline">
+                <div id="timeline-items" class="timeline">
 
-                    <!-- Generated by JavaScript -->
+                    <!-- Generated by existing script.js -->
 
                 </div>
 
@@ -1423,28 +891,21 @@
              05 - REGISTRATION / THE GATEWAY
         ====================================== -->
 
-        <section class="registration-section"
-                 id="register">
+        <section class="registration-section" id="register">
 
             <div class="section-background portal-background"></div>
 
-            <div class="portal-graphic"
-                 aria-hidden="true">
+            <div class="portal-graphic" aria-hidden="true">
 
                 <div class="portal-glow"></div>
 
                 <div class="portal-ring portal-ring-one"></div>
-
                 <div class="portal-ring portal-ring-two"></div>
-
                 <div class="portal-ring portal-ring-three"></div>
-
                 <div class="portal-ring portal-ring-four"></div>
-
                 <div class="portal-ring portal-ring-five"></div>
 
                 <div class="portal-core"></div>
-
                 <div class="portal-crosshair"></div>
 
             </div>
@@ -1478,49 +939,41 @@
                 <div class="countdown" id="countdown">
 
                     <div class="countdown-item">
-
                         <strong id="days">--</strong>
-
                         <span>DAYS</span>
-
                     </div>
 
                     <div class="countdown-item">
-
                         <strong id="hours">--</strong>
-
                         <span>HOURS</span>
-
                     </div>
 
                     <div class="countdown-item">
-
                         <strong id="minutes">--</strong>
-
                         <span>MINUTES</span>
-
                     </div>
 
                     <div class="countdown-item">
-
                         <strong id="seconds">--</strong>
-
                         <span>SECONDS</span>
-
                     </div>
 
                 </div>
 
-                <p class="registration-status"
-                   id="registration-status">
+                <p
+                    class="registration-status"
+                    id="registration-status"
+                >
 
                     Awaiting official mission launch.
 
                 </p>
 
-                <a href="#register"
-                   class="btn btn-primary registration-btn"
-                   id="registration-link">
+                <a
+                    href="#register"
+                    class="btn btn-primary registration-btn"
+                    id="registration-link"
+                >
 
                     Registration Coming Soon
 
@@ -1544,8 +997,7 @@
              06 - COMMITTEE / THE CREW
         ====================================== -->
 
-        <section class="section committee-section"
-                 id="committee">
+        <section class="section committee-section" id="committee">
 
             <div class="section-grid"></div>
 
@@ -1576,10 +1028,9 @@
 
                 </div>
 
-                <div class="committee-grid"
-                     id="committee-items">
+                <div class="committee-grid" id="committee-items">
 
-                    <!-- Generated by JavaScript -->
+                    <!-- Generated by existing script.js -->
 
                 </div>
 
@@ -1591,8 +1042,7 @@
              07 - PREVIOUS WINNERS
         ====================================== -->
 
-        <section class="section legacy-section"
-                 id="legacy">
+        <section class="section legacy-section" id="legacy">
 
             <div class="archive-grid"></div>
 
@@ -1625,8 +1075,6 @@
 
                 <div class="winner-grid">
 
-                    <!-- Winner 01 -->
-
                     <article class="winner-card reveal">
 
                         <div class="winner-image winner-image-1">
@@ -1657,8 +1105,6 @@
 
                     </article>
 
-                    <!-- Winner 02 -->
-
                     <article class="winner-card reveal">
 
                         <div class="winner-image winner-image-2">
@@ -1688,8 +1134,6 @@
                         </div>
 
                     </article>
-
-                    <!-- Winner 03 -->
 
                     <article class="winner-card reveal">
 
@@ -1731,12 +1175,9 @@
              08 - SPONSORS
         ====================================== -->
 
-        <section class="section partners-section"
-                 id="partners">
+        <section class="section partners-section" id="partners">
 
-            <div class="partner-orbit"
-                 aria-hidden="true">
-            </div>
+            <div class="partner-orbit" aria-hidden="true"></div>
 
             <div class="container section-content">
 
@@ -1818,8 +1259,7 @@
              09 - FAQ / MISSION BRIEFING
         ====================================== -->
 
-        <section class="section faq-section"
-                 id="faq">
+        <section class="section faq-section" id="faq">
 
             <div class="container faq-layout">
 
@@ -1846,15 +1286,12 @@
 
                     </p>
 
-                    <div class="faq-terminal"
-                         aria-hidden="true">
+                    <div class="faq-terminal" aria-hidden="true">
 
                         <div class="terminal-header">
 
                             <span></span>
-
                             <span></span>
-
                             <span></span>
 
                             <small>GENESIS_TERMINAL</small>
@@ -1993,8 +1430,8 @@
     </main>
 
     <!-- =====================================
-         UPDATED FOOTER
-         IEEE LOGOS + SOCIAL MEDIA CONTACTS
+         FOOTER
+         IEEE EMBS BRANDING AND CONTACTS
     ====================================== -->
 
     <footer class="footer" id="contact">
@@ -2003,12 +1440,9 @@
 
         <div class="container footer-grid">
 
-            <!-- Official organization branding -->
-
             <div class="footer-brand">
 
-                <a href="#home"
-                   class="footer-logo-link">
+                <a href="#home" class="footer-logo-link">
 
                     <img
                         src="assets/logos/embs-footer.png"
@@ -2045,41 +1479,28 @@
 
             </div>
 
-            <!-- Explore links -->
-
             <div class="footer-links">
 
                 <h3>Explore</h3>
 
                 <a href="#home">Home</a>
-
                 <a href="#about">About</a>
-
                 <a href="#frontier">Frontier</a>
-
                 <a href="#timeline">Timeline</a>
-
                 <a href="#register">Registration</a>
 
             </div>
-
-            <!-- Resource links -->
 
             <div class="footer-links">
 
                 <h3>Resources</h3>
 
                 <a href="#committee">Committee</a>
-
                 <a href="#legacy">Previous Winners</a>
-
                 <a href="#partners">Partners</a>
-
                 <a href="#faq">FAQs</a>
 
             </div>
-
-            <!-- Official social media contacts -->
 
             <div class="footer-contact">
 
@@ -2175,13 +1596,7 @@
 
                 </div>
 
-                <!--
-                    Retained for compatibility with the
-                    existing script.js file.
-
-                    Keep CONFIG.socialLinks empty to avoid
-                    displaying a second set of social icons.
-                -->
+                <!-- Compatibility with original script.js -->
 
                 <div id="social-links"
                      class="social-links"
@@ -2191,8 +1606,6 @@
             </div>
 
         </div>
-
-        <!-- Footer copyright -->
 
         <div class="container footer-bottom">
 
@@ -2216,9 +1629,12 @@
 
     <!-- Back to top -->
 
-    <button class="back-to-top"
-            id="back-to-top"
-            aria-label="Back to top">
+    <button
+        class="back-to-top"
+        id="back-to-top"
+        aria-label="Back to top"
+        type="button"
+    >
 
         <i class="fa-solid fa-arrow-up"></i>
 

@@ -1,0 +1,691 @@
+
+/* ==================================================
+   BRAINSTORM 2027
+   ADVANCED 3D DNA SCANNER
+================================================== */
+
+
+/* ==============================================
+   MAIN SCIENTIFIC DISPLAY
+============================================== */
+
+.dna-visual {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+.visual-frame {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    min-height: 490px;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 50% 48%,
+
+            #1c405b 0%,
+
+            #10283d 35%,
+
+            #091a2b 70%,
+
+            #071421 100%
+
+        );
+
+    border: 1px solid
+
+        rgba(135, 202, 237, 0.25);
+
+    box-shadow:
+
+        inset 0 0 80px rgba(4, 12, 23, 0.45),
+
+        0 15px 45px rgba(0, 0, 0, 0.12);
+
+}
+
+
+/* ==============================================
+   SCIENTIFIC GRID BACKGROUND
+============================================== */
+
+.dna-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background-image:
+
+        linear-gradient(
+
+            rgba(126, 190, 228, 0.045) 1px,
+
+            transparent 1px
+
+        ),
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(126, 190, 228, 0.045) 1px,
+
+            transparent 1px
+
+        ),
+
+        radial-gradient(
+
+            ellipse at center,
+
+            rgba(53, 129, 179, 0.12),
+
+            transparent 70%
+
+        );
+
+    background-size:
+
+        30px 30px,
+
+        30px 30px,
+
+        100% 100%;
+
+}
+
+
+/* ==============================================
+   DNA CANVAS
+============================================== */
+
+#dna-canvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+}
+
+
+/* ==============================================
+   HOLOGRAPHIC ORBIT RINGS
+============================================== */
+
+.dna-orbit {
+
+    position: absolute;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+.dna-orbit-one {
+
+    width: 83%;
+
+    max-width: 450px;
+
+    border: 1px dashed
+
+        rgba(135, 202, 237, 0.24);
+
+    animation:
+
+        molecularOrbitRotate
+
+        65s linear infinite;
+
+}
+
+.dna-orbit-two {
+
+    width: 95%;
+
+    max-width: 490px;
+
+    border: 1px solid
+
+        rgba(135, 202, 237, 0.22);
+
+    border-top: 2px solid
+
+        rgba(180, 234, 255, 0.55);
+
+    animation:
+
+        molecularOrbitRotate
+
+        45s linear infinite reverse;
+
+}
+
+.dna-orbit-three {
+
+    width: 68%;
+
+    max-width: 380px;
+
+    border: 1px solid
+
+        rgba(135, 202, 237, 0.18);
+
+    animation:
+
+        molecularOrbitRotate
+
+        35s linear infinite;
+
+}
+
+@keyframes molecularOrbitRotate {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* ==============================================
+   HOLOGRAPHIC SCANNING EFFECT
+============================================== */
+
+.dna-scan-line {
+
+    position: absolute;
+
+    left: 8%;
+
+    right: 8%;
+
+    top: 15%;
+
+    height: 1px;
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            #80d8f4,
+
+            #d5f5ff,
+
+            #80d8f4,
+
+            transparent
+
+        );
+
+    box-shadow:
+
+        0 0 10px
+
+        rgba(128, 216, 244, 0.3);
+
+    opacity: 0.65;
+
+    animation:
+
+        molecularScan
+
+        7s ease-in-out infinite;
+
+}
+
+
+/* Subtle light below the moving scan line */
+
+.dna-scan-line::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    right: 0;
+
+    height: 22px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            rgba(128, 216, 244, 0.07),
+
+            transparent
+
+        );
+
+}
+
+@keyframes molecularScan {
+
+    0%, 100% {
+
+        top: 15%;
+
+    }
+
+    50% {
+
+        top: 85%;
+
+    }
+
+}
+
+
+/* ==============================================
+   SCANNER CORNERS
+============================================== */
+
+.visual-frame .frame-corner {
+
+    width: 26px;
+
+    height: 26px;
+
+    z-index: 6;
+
+    border-color: #b4eaff;
+
+    filter:
+
+        drop-shadow(
+
+            0 0 4px
+
+            rgba(128, 216, 244, 0.25)
+
+        );
+
+}
+
+
+/* ==============================================
+   TECHNICAL HEADER
+============================================== */
+
+.visual-header {
+
+    position: absolute;
+
+    top: 22px;
+
+    left: 22px;
+
+    right: 22px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    z-index: 6;
+
+    color: #c5e9fa;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+
+    pointer-events: none;
+
+}
+
+
+/* ==============================================
+   TECHNICAL DATA DISPLAY
+============================================== */
+
+.dna-data {
+
+    position: absolute;
+
+    right: 18px;
+
+    bottom: 65px;
+
+    padding: 6px 0 6px 12px;
+
+    z-index: 5;
+
+    border-left: 1px solid
+
+        rgba(160, 220, 250, 0.45);
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(7, 20, 33, 0.75),
+
+            rgba(7, 20, 33, 0.05)
+
+        );
+
+    pointer-events: none;
+
+}
+
+.dna-data span {
+
+    display: block;
+
+    color: #c3deee;
+
+    font-size: 8px;
+
+    font-weight: 500;
+
+    letter-spacing: 1.4px;
+
+}
+
+.dna-data strong {
+
+    display: block;
+
+    color: #c5edff;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin: 6px 0;
+
+    text-shadow:
+
+        0 0 12px
+
+        rgba(128, 216, 244, 0.2);
+
+}
+
+
+/* ==============================================
+   SCANNER STATUS
+============================================== */
+
+.visual-footer {
+
+    position: absolute;
+
+    left: 22px;
+
+    bottom: 22px;
+
+    z-index: 6;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Orbitron", sans-serif;
+
+    color: #c5edff;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    pointer-events: none;
+
+}
+
+.visual-footer .status-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    background: #b4eaff;
+
+    box-shadow:
+
+        0 0 12px #80d8f4;
+
+}
+
+
+/* ==============================================
+   FIGURE CAPTION
+============================================== */
+
+.image-index {
+
+    color: var(--text-secondary, #b9d3e7);
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    margin-top: 15px;
+
+}
+
+
+/* ==============================================
+   LIGHT THEME COMPATIBILITY
+
+   Keep the molecular scanner dark to maintain
+   its cinematic scientific appearance.
+============================================== */
+
+html[data-theme="light"] .visual-frame {
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 50% 48%,
+
+            #1c405b 0%,
+
+            #10283d 35%,
+
+            #091a2b 70%,
+
+            #071421 100%
+
+        );
+
+    border-color: #6a9dbf;
+
+    box-shadow:
+
+        0 15px 40px
+
+        rgba(25, 86, 130, 0.15);
+
+}
+
+html[data-theme="light"] .visual-header,
+
+html[data-theme="light"] .visual-footer,
+
+html[data-theme="light"] .dna-data span {
+
+    color: #c5e9fa;
+
+}
+
+html[data-theme="light"] .dna-data strong {
+
+    color: #c5edff;
+
+}
+
+html[data-theme="light"] .image-index {
+
+    color: #36546c;
+
+}
+
+
+/* ==============================================
+   TABLET RESPONSIVENESS
+============================================== */
+
+@media (max-width: 900px) {
+
+    .visual-frame {
+
+        min-height: 450px;
+
+    }
+
+}
+
+
+/* ==============================================
+   MOBILE RESPONSIVENESS
+============================================== */
+
+@media (max-width: 600px) {
+
+    .visual-frame {
+
+        min-height: 350px;
+
+    }
+
+    .visual-header {
+
+        top: 16px;
+
+        left: 15px;
+
+        right: 15px;
+
+        font-size: 7px;
+
+        letter-spacing: 0.8px;
+
+    }
+
+    .visual-footer {
+
+        bottom: 17px;
+
+        left: 15px;
+
+        font-size: 7px;
+
+    }
+
+    .visual-frame .frame-corner {
+
+        width: 20px;
+
+        height: 20px;
+
+    }
+
+    .dna-data {
+
+        display: none;
+
+    }
+
+    .image-index {
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+
+    }
+
+}
+
+
+/* ==============================================
+   REDUCED MOTION ACCESSIBILITY
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dna-orbit,
+
+    .dna-scan-line,
+
+    .visual-footer .status-dot {
+
+        animation: none !important;
+
+    }
+
+}
